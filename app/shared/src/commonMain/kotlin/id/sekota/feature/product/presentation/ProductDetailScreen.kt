@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -178,9 +180,14 @@ fun ProductDetailScreen(
                     WindowSize.Compact -> 1
                 }) { perRow ->
                     detail.features.chunked(perRow).forEach { row ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(24.dp), modifier = Modifier.fillMaxWidth()) {
+                        // Equal height per row: feature titles vary between one and two
+                        // lines, and ragged card bottoms read as a layout bug.
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(24.dp),
+                            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+                        ) {
                             row.forEach { feature ->
-                                Box(Modifier.weight(1f)) {
+                                Box(Modifier.weight(1f).fillMaxHeight()) {
                                     FeatureCard(feature.icon.vector(), feature.title[language], feature.text[language])
                                 }
                             }
@@ -460,6 +467,9 @@ private fun FeatureCard(icon: androidx.compose.ui.graphics.vector.ImageVector, t
     Box(
         Modifier
             .fillMaxWidth()
+            // Stretch to the row height so sibling cards stay aligned when a title
+            // wraps to two lines.
+            .fillMaxHeight()
             .graphicsLayer { translationY = -lift.toPx() }
             .clip(SekotaShape.xl)
             .background(Color.White)

@@ -212,7 +212,7 @@ object ProductCatalog {
                     "Build assessments from a question bank or directly, then schedule them weekly or monthly.",
                 ),
                 feature(
-                    IconKey.BarChart, "Dasbor kesiapan", "Readiness dashboard",
+                    IconKey.BarChart, "Monitoring perkembangan kompetensi", "Competence progress monitoring",
                     "Skor rata-rata, waktu pengerjaan, tingkat partisipasi, dan tren skor per sesi.",
                     "Average score, completion time, participation rate, and score trend per session.",
                 ),
@@ -257,7 +257,7 @@ object ProductCatalog {
             flow = listOf(
                 step(IconKey.Target, "01", "Tetapkan topik", "Set topics", "Pilih topik dan indikator kompetensi yang ingin dijaga.", "Choose the topics and competence indicators to maintain."),
                 step(IconKey.Clipboard, "02", "Jadwalkan asesmen", "Schedule assessments", "Kuis berkala dikirim ke peserta sesuai jadwal.", "Regular quizzes go out to participants on schedule."),
-                step(IconKey.BarChart, "03", "Pantau kesiapan", "Track readiness", "Skor dan tren terkumpul otomatis di dasbor.", "Scores and trends are collected automatically in the dashboard."),
+                step(IconKey.BarChart, "03", "Pantau perkembangan", "Track progress", "Skor dan tren terkumpul otomatis di dasbor.", "Scores and trends are collected automatically in the dashboard."),
                 step(IconKey.Users, "04", "Tindak lanjuti", "Follow up", "Rekomendasi diarahkan ke personel dan area yang tertinggal.", "Recommendations target the people and areas that lag behind."),
             ),
             audienceOverline = audienceOverline,
@@ -296,8 +296,8 @@ object ProductCatalog {
                 "Manage CSR programs from plan to proven impact.",
             ),
             lead = ltext(
-                "Sociara mengelola siklus program CSR, dari perencanaan, pelaksanaan, hingga pengukuran dampak, sekaligus memantau penerimaan sosial (social license to operate) di setiap wilayah operasi.",
-                "Sociara manages the CSR program cycle, from planning and execution to impact measurement, while tracking your social license to operate (SLO) in every operating region.",
+                "Sociara mengelola siklus program CSR, dari perencanaan, pelaksanaan, hingga evaluasi dampak, termasuk penerimaan sosial (social license to operate) di setiap wilayah operasi.",
+                "Sociara manages the CSR program cycle, from planning and execution to impact evaluation, including social license to operate (SLO) in every operating region.",
             ),
             demoCta = demo,
             featuresCta = ltext("Lihat Fitur", "View Features"),
@@ -324,9 +324,9 @@ object ProductCatalog {
             featuresTitle = ltext("Yang bisa dilakukan dengan Sociara.", "What you can do with Sociara."),
             features = listOf(
                 feature(
-                    IconKey.Globe, "Pemantauan penerimaan sosial", "SLO monitoring",
-                    "Skor legitimasi, kredibilitas, dan kepercayaan per wilayah beserta trennya.",
-                    "Legitimacy, credibility, and trust scores by region, with their trends.",
+                    IconKey.Globe, "Evaluasi dampak", "Impact evaluation",
+                    "Skor legitimasi, kredibilitas, dan kepercayaan per wilayah beserta trennya, sebagai dasar evaluasi dampak program termasuk penerimaan sosial (SLO).",
+                    "Legitimacy, credibility, and trust scores by region with their trends, as the basis for program impact evaluation including social license to operate (SLO).",
                 ),
                 feature(
                     IconKey.Trend, "Penyelarasan SDGs & RPJMD", "SDGs & RPJMD alignment",
@@ -336,7 +336,7 @@ object ProductCatalog {
                 feature(
                     IconKey.Clipboard, "Panduan perancangan program", "Program design wizard",
                     "Tujuh langkah terpandu: kebutuhan, tujuan & KPI, SDGs & RPJMD, pemangku kepentingan, anggaran, dampak sosial, lalu ajukan.",
-                    "Seven guided steps: needs, objectives & KPIs, SDGs & RPJMD, stakeholders, budget, SLO impact, then submit.",
+                    "Seven guided steps: needs, objectives & KPIs, SDGs & RPJMD, stakeholders, budget, social impact, then submit.",
                 ),
                 feature(
                     IconKey.Sparkle, "Templat & saran AI", "Templates & AI suggestions",
@@ -359,9 +359,9 @@ object ProductCatalog {
             screensNote = screensNote,
             screens = listOf(
                 screen(
-                    "Ringkasan CSR & penerimaan sosial", "CSR & SLO overview",
-                    "Ringkasan portofolio CSR, pilar penerimaan sosial, dan keselarasan SDGs & RPJMD.",
-                    "CSR portfolio, SLO pillars, and SDGs & RPJMD alignment at a glance.",
+                    "Ringkasan & evaluasi dampak CSR", "CSR impact overview",
+                    "Ringkasan portofolio CSR, evaluasi dampak program, dan keselarasan SDGs & RPJMD.",
+                    "CSR portfolio, program impact evaluation, and SDGs & RPJMD alignment at a glance.",
                 ),
                 screen(
                     "Portofolio program", "Program portfolio",
@@ -380,7 +380,7 @@ object ProductCatalog {
                 step(IconKey.Clipboard, "01", "Rancang", "Design", "Susun program dengan panduan, templat, atau saran AI.", "Build programs with the wizard, templates, or AI suggestions."),
                 step(IconKey.Check, "02", "Setujui", "Approve", "Manajemen meninjau dan menyetujui program.", "Management reviews and approves the program."),
                 step(IconKey.Message, "03", "Jalankan & catat", "Run & record", "Aktivitas, isu, dan umpan balik komunitas tercatat.", "Activities, issues, and community feedback are recorded."),
-                step(IconKey.BarChart, "04", "Ukur dampak", "Measure impact", "KPI, dampak, dan skor penerimaan sosial dipantau berkala.", "KPIs, impact, and SLO scores are tracked regularly."),
+                step(IconKey.BarChart, "04", "Evaluasi dampak", "Evaluate impact", "KPI, dampak, dan skor penerimaan sosial dievaluasi berkala.", "KPIs, impact, and SLO scores are evaluated regularly."),
             ),
             audienceOverline = audienceOverline,
             audienceTitle = audienceTitle,
