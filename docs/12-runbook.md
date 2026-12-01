@@ -19,6 +19,25 @@ python -m http.server 8765 --bind 127.0.0.1
 
 JS fallback (browser lama): `.\gradlew.bat :app:webApp:jsBrowserDevelopmentRun`.
 
+### Web lewat container (untuk review)
+
+```powershell
+.\scripts\dev-web.ps1            # nyalakan: mesin Podman, stack, tunnel -> http://127.0.0.1:8090
+.\scripts\dev-web.ps1 -Build     # + build ulang Wasm dulu (setelah mengubah UI/copy)
+.\scripts\dev-web.ps1 -Rebuild   # + build ulang image container
+.\scripts\dev-web.ps1 -Stop      # matikan tunnel dan stack
+```
+
+Skrip ini menangani tiga jebakan mesin ini: Podman Desktop yang memegang pipe
+`docker_engine`, port SSH yang tercatat tidak cocok dengan VM, dan kebutuhan
+tunnel karena kernel WSL tidak bisa mem-publish port container. Detail akar
+masalahnya ada di skill `podman-wsl-dev`.
+
+Catatan: container menyajikan build Wasm yang **di-mount dari
+`app/webApp/build/dist/wasmJs/productionExecutable`**. Kalau folder itu belum
+ada (mis. clone baru), jalankan `.\gradlew.bat :app:webApp:wasmJsBrowserDistribution`
+atau pakai `-Build`; tanpa itu container memakai build yang tertanam di image.
+
 ## 2. Desktop
 
 ```powershell
