@@ -104,3 +104,5 @@ Navigation is a custom stack (`AppNavigator`) over `Route.{Home, Product(slug), 
 - UI tests run headless on desktop; they inject a fake `ContactGateway`, so no SMTP/network call is made.
 - Ktor `staticFiles` hanya mencocokkan GET: `curl -I <url>` bisa membalas 404 untuk `/` atau `*.wasm` meski `GET` 200. Verifikasi aset dengan `curl -D - -o /dev/null <url>`.
 - Do not edit files under `build/generated` (Compose resource accessors).
+- The development Compose stack serves the Wasm build baked into the image (`/opt/sekota/web`), not the working tree. After a UI/copy change, run `./gradlew :app:webApp:wasmJsBrowserDistribution` and either rebuild (`up -d --build`) or mount `app/webApp/build/dist/wasmJs/productionExecutable` over it; otherwise the browser keeps showing the old copy.
+- `tools/visual` captures run against a locally served dist. Compose renders into a canvas inside a shadow root, so DOM text queries and `scrollIntoView` do nothing: navigate by hash route (`#/id/home/layanan`) and scroll with `page.mouse.wheel`. `pages.mjs` rewrites every tracked screenshot, so `git checkout --` the files the change did not touch.
