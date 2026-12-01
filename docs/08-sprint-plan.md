@@ -144,6 +144,29 @@ Metode: sprint satu minggu (dapat dikompres menjadi beberapa hari), hasil setiap
 | SP5-10 | Analytics & consent | Pengukuran | M |
 | SP5-11 | Migrasi `LocalClipboardManager` → `LocalClipboard` | Hilangkan deprecation | XS |
 | SP5-12 | Halaman Privasi & Syarat | Legal | S |
+| SP6-04 | Ganti 4 screenshot produk Sociara agar bebas istilah SLO | Konsistensi copy produk | S |
+| SP6-05 | Base URL API kontak Android configurable (BuildConfig/Gradle property) | Form kontak jalan di perangkat fisik & staging | S |
+| SP6-06 | Hint web sekali muncul saat ponsel memakai mode desktop | Keterbacaan di 980px | S |
+| SP6-07 | Putuskan copy: "Pengelolaan data sosial" vs "Penyelarasan data sosial"; "Monitoring" vs "Pemantauan" | Konsistensi istilah ID | XS |
+
+### SP6-04 — detail (menunggu tim design)
+
+Gambar produk Sociara masih memuat "CSR & SLO Overview", "Social License to Operate – Key Pillars",
+menu "Social License", dan langkah wizard "SLO Impact", meski copy situs sudah memakai
+**Evaluasi dampak**. Empat file yang perlu diganti:
+
+| File | Ukuran acuan | Lokasi pemakaian |
+|---|---|---|
+| `dash_sociara.jpg` | 1064 × 592 | Gambar hero halaman produk |
+| `shot_sociara_1.jpg` | 1440 × 1380 | Galeri tab 1 |
+| `shot_sociara_2.jpg` | 1440 × 900 | Galeri tab 2 |
+| `shot_sociara_3.jpg` | 1440 × 900 | Galeri tab 3 |
+
+Brief lengkap untuk tim design: `dist/permintaan-screenshot-sociara.zip`
+(`00-BACA-DULU.md` + aset saat ini + bukti tampilan). Situs memakai `ContentScale.Fit`, jadi
+rasio gambar harus dipertahankan. Aset tidak boleh diubah dengan cara menimpa teks pada JPEG —
+harus tangkapan ulang dari produk, agar gambar tetap mencerminkan UI sebenarnya.
+
 
 ## Risiko & mitigasi
 
