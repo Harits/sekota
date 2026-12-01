@@ -20,12 +20,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -75,9 +80,11 @@ fun SiteHeader(appState: AppState, modifier: Modifier = Modifier) {
     val window = LocalWindowSize.current
     val collapsed = window.isCollapsedNav
     val current = appState.navigator.current
-    val solid = appState.chromeSolid || current !is Route.Home
-    val keyboardInput = LocalInputModeManager.current.inputMode == InputMode.Keyboard
     var menuOpen by remember { mutableStateOf(false) }
+    // The open menu is an opaque sheet: the bar behind it must be opaque too, or page
+    // content shows through above the sheet.
+    val solid = appState.chromeSolid || current !is Route.Home || menuOpen
+    val keyboardInput = LocalInputModeManager.current.inputMode == InputMode.Keyboard
 
     LaunchedEffect(current) { menuOpen = false }
     LaunchedEffect(window) { menuOpen = false }
@@ -90,7 +97,9 @@ fun SiteHeader(appState: AppState, modifier: Modifier = Modifier) {
         Box(
             Modifier
                 .fillMaxWidth()
-                .background(if (solid) Color.White.copy(alpha = 0.97f) else Color.Transparent)
+                // Opaque on purpose: at 0.97 the page text underneath shows as grey ghosts
+                // behind the logo while scrolling.
+                .background(if (solid) Color.White else Color.Transparent)
                 .drawBehind {
                     if (solid) {
                         drawLine(
@@ -100,7 +109,14 @@ fun SiteHeader(appState: AppState, modifier: Modifier = Modifier) {
                             strokeWidth = 1.dp.toPx(),
                         )
                     }
-                },
+                }
+                // Backgrounds above stay full-bleed; only the bar's content moves below the
+                // status bar / display cutout so the logo never sits under the clock.
+                .windowInsetsPadding(
+                    WindowInsets.safeDrawing.only(
+                        WindowInsetsSides.Top + WindowInsetsSides.Horizontal,
+                    ),
+                ),
         ) {
             ContentWrap {
                 Row(

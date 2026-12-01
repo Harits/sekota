@@ -4,7 +4,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -157,6 +162,17 @@ fun App() {
                             }
                         },
                 ) {
+                    // Screens keep the same distance to the header as before; both are inset
+                    // together, so the 80dp header offset used for anchors stays valid.
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .windowInsetsPadding(
+                                WindowInsets.safeDrawing.only(
+                                    WindowInsetsSides.Top + WindowInsetsSides.Horizontal,
+                                ),
+                            ),
+                    ) {
                     when (route) {
                         is Route.Home -> LandingScreen(
                             appState = appState,
@@ -198,6 +214,7 @@ fun App() {
                         Route.Terms -> key(route) {
                             LegalScreen(appState = appState, type = LegalDocType.Terms)
                         }
+                    }
                     }
 
                     SiteHeader(
