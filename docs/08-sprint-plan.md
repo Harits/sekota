@@ -144,16 +144,22 @@ Metode: sprint satu minggu (dapat dikompres menjadi beberapa hari), hasil setiap
 | SP5-10 | Analytics & consent | Pengukuran | M |
 | SP5-11 | Migrasi `LocalClipboardManager` → `LocalClipboard` | Hilangkan deprecation | XS |
 | SP5-12 | Halaman Privasi & Syarat | Legal | S |
-| SP6-04 | Ganti 4 screenshot produk Sociara agar bebas istilah SLO | Konsistensi copy produk | S |
+| ~~SP6-04~~ | ~~Ganti 4 screenshot produk Sociara agar bebas istilah SLO~~ — **selesai 1 Des 2026** | Konsistensi copy produk | S |
 | SP6-05 | Base URL API kontak Android configurable (BuildConfig/Gradle property) | Form kontak jalan di perangkat fisik & staging | S |
 | SP6-06 | Hint web sekali muncul saat ponsel memakai mode desktop | Keterbacaan di 980px | S |
 | SP6-07 | Putuskan copy: "Pengelolaan data sosial" vs "Penyelarasan data sosial"; "Monitoring" vs "Pemantauan" | Konsistensi istilah ID | XS |
 
-### SP6-04 — detail (menunggu tim design)
+### SP6-04 — detail (selesai 1 Des 2026)
 
-Gambar produk Sociara masih memuat "CSR & SLO Overview", "Social License to Operate – Key Pillars",
-menu "Social License", dan langkah wizard "SLO Impact", meski copy situs sudah memakai
-**Evaluasi dampak**. Empat file yang perlu diganti:
+Tim design mengirim empat gambar pengganti; semuanya sudah dipasang, diverifikasi di
+browser, dan menggantikan versi lama yang memuat "CSR & SLO Overview", "Social License
+to Operate – Key Pillars", menu "Social License", dan langkah wizard "SLO Impact".
+
+Catatan: `shot_sociara_1..3` dikirim pada lebar 1280 px (bukan 1440 px seperti di brief).
+Rasio tetap sama dan tidak di-upscale agar teks tidak makin kabur; masih memadai karena
+galeri ditampilkan maksimal ±1150 CSS px.
+
+Empat file yang diganti:
 
 | File | Ukuran acuan | Lokasi pemakaian |
 |---|---|---|
