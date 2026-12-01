@@ -122,8 +122,19 @@ fun BrowserFrame(
                 color = SekotaColors.Muted,
             )
         }
-        val imageModifier = if (aspectRatio != null) {
-            Modifier.fillMaxWidth().aspectRatio(aspectRatio)
+        // The design sizes the capture with `width:100%; height:auto`, so the image's own
+        // ratio decides the height and nothing is letterboxed. Deriving the ratio from the
+        // painter when the caller passes null keeps that behaviour: without it the image
+        // could be fitted into a taller box and pick up white bands on the left and right.
+        val effectiveRatio = aspectRatio ?: painter.intrinsicSize.let { size ->
+            if (size.width.isFinite() && size.height.isFinite() && size.width > 0f && size.height > 0f) {
+                size.width / size.height
+            } else {
+                null
+            }
+        }
+        val imageModifier = if (effectiveRatio != null) {
+            Modifier.fillMaxWidth().aspectRatio(effectiveRatio)
         } else {
             Modifier.fillMaxWidth()
         }
