@@ -22,6 +22,17 @@ Sumber desain: `C:\Users\eBdesk Teknologi\Downloads\sekota-landing-page (1)\seko
 
 ## Menjalankan
 
+**Untuk review web, cukup satu perintah** (menangani Podman, tunnel, dan build Wasm):
+
+```powershell
+.\scripts\dev-web.ps1          # -> http://127.0.0.1:8090
+.\scripts\dev-web.ps1 -Build   # setelah mengubah copy/UI
+.\scripts\dev-web.ps1 -Stop    # setelah selesai
+```
+
+Ringkasan perintah harian, tabel troubleshooting, dan status pekerjaan:
+**[`docs/14-cheatsheet.md`](docs/14-cheatsheet.md)**.
+
 ```powershell
 # Web (target utama)
 .\gradlew.bat :app:webApp:wasmJsBrowserDevelopmentRun
@@ -142,6 +153,8 @@ Setiap fitur memiliki `domain` (model + use case + interface), `data` (katalog s
 | [OpenProject sync](docs/10-openproject-sync.md) | Rencana sinkronisasi (belum dijalankan) |
 | [Test report](docs/11-test-report.md) | Hasil test terbaru (otomatis) |
 | [Runbook](docs/12-runbook.md) | Build, run, test, visual check, troubleshooting |
+| [Deployment](docs/13-deployment.md) | Docker/Podman Compose dev, staging, production |
+| [**Cheat sheet**](docs/14-cheatsheet.md) | **Perintah harian, troubleshooting, status pekerjaan** |
 
 URL legal: `#/id/privacy`, `#/id/terms`, `#/en/privacy`, `#/en/terms` (alias `privasi`/`syarat-ketentuan`).
 

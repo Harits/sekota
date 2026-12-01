@@ -18,6 +18,7 @@ Folder ini adalah sumber kebenaran untuk requirement, arsitektur, desain, penguj
 | [11-test-report.md](11-test-report.md) | Laporan hasil test terakhir (dibuat otomatis oleh `scripts/test-report.ps1`) |
 | [12-runbook.md](12-runbook.md) | Cara build, run, test, dan verifikasi visual |
 | [13-deployment.md](13-deployment.md) | Deployment development/staging/production dengan Docker/Podman Compose, TLS, SMTP, rollout |
+| [14-cheatsheet.md](14-cheatsheet.md) | Ringkasan perintah harian, troubleshooting cepat, status pekerjaan |
 
 ## Ringkasan status
 
