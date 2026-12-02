@@ -42,8 +42,8 @@ object LegalCatalog {
             "This policy explains what data we collect when you visit the Sekota website or contact us, what we use it for, and your rights over that data.",
         ),
         updated = t(
-            "Terakhir diperbarui: 25 November 2026",
-            "Last updated: 25 November 2026",
+            "Terakhir diperbarui: 2 Desember 2026",
+            "Last updated: 2 December 2026",
         ),
         tocTitle = t("Daftar isi", "Contents"),
         otherLabel = t("Baca juga Syarat & Ketentuan", "Also read the Terms & Conditions"),
@@ -125,7 +125,17 @@ object LegalCatalog {
                         "penyedia layanan yang membantu kami mengoperasikan situs dan komunikasi, seperti hosting dan email, yang terikat kewajiban menjaga kerahasiaan;",
                         "service providers that help us run the site and communications, such as hosting and email, who are bound by confidentiality obligations;",
                     ),
+                    span(
+                        "penyedia layanan pengiriman surel, termasuk layanan penerusan formulir kontak (FormSubmit), yang meneruskan pesan Anda ke alamat email kami;",
+                        "email delivery providers, including the contact-form forwarding service (FormSubmit), which passes your message to our email address;",
+                    ),
                     span("pihak berwenang, apabila diwajibkan oleh hukum.", "authorities, where required by law."),
+                ),
+                p(
+                    span(
+                        "Sebagian penyedia tersebut dapat memproses data di luar wilayah Indonesia. Apabila terjadi transfer data pribadi ke luar Indonesia, kami memastikan adanya dasar transfer yang sah dan tingkat pelindungan yang setara sebagaimana diwajibkan peraturan perundang-undangan.",
+                        "Some of these providers may process data outside Indonesian territory. Where personal data is transferred outside Indonesia, we rely on a lawful transfer basis and require an equivalent level of protection as required by law.",
+                    ),
                 ),
             ),
             section(
@@ -140,6 +150,12 @@ object LegalCatalog {
                     span(
                         "Kami menerapkan langkah teknis dan organisasi yang wajar untuk melindungi data dari akses, perubahan, atau pengungkapan yang tidak sah. Namun, tidak ada metode pengiriman atau penyimpanan data di internet yang sepenuhnya bebas risiko.",
                         "We apply reasonable technical and organizational measures to protect data from unauthorized access, alteration, or disclosure. However, no method of transmitting or storing data over the internet is completely risk-free.",
+                    ),
+                ),
+                p(
+                    span(
+                        "Apabila terjadi kegagalan pelindungan data pribadi, kami akan memberitahukan subjek data dan otoritas pengawas dalam tenggat yang ditetapkan peraturan perundang-undangan.",
+                        "If a personal data protection failure occurs, we will notify the affected data subjects and the supervisory authority within the deadline set by law.",
                     ),
                 ),
             ),
@@ -166,8 +182,8 @@ object LegalCatalog {
                 "pihak-ketiga", "Layanan dan tautan pihak ketiga", "Third-party services and links",
                 p(
                     span(
-                        "Situs ini memuat huruf dari Google Fonts, sehingga peramban Anda terhubung ke server Google saat halaman dibuka. Situs ini juga dapat memuat tautan ke situs lain. Kebijakan privasi pihak ketiga tersebut berlaku untuk layanan mereka, dan kami menyarankan Anda membacanya.",
-                        "This site loads fonts from Google Fonts, so your browser connects to Google's servers when a page opens. The site may also contain links to other websites. Those third parties' privacy policies apply to their services, and we encourage you to read them.",
+                        "Huruf (font) yang dipakai situs ini disajikan dari server kami sendiri, sehingga membuka halaman tidak mengirim permintaan ke layanan font pihak ketiga. Situs ini juga dapat memuat tautan ke situs lain. Kebijakan privasi pihak ketiga tersebut berlaku untuk layanan mereka, dan kami menyarankan Anda membacanya.",
+                        "The fonts used by this site are served from our own servers, so opening a page sends no request to a third-party font service. The site may also contain links to other websites. Those third parties' privacy policies apply to their services, and we encourage you to read them.",
                     ),
                 ),
             ),
@@ -205,8 +221,8 @@ object LegalCatalog {
             "These terms and conditions govern your use of the Sekota website. By accessing or using this site, you are deemed to have read and agreed to them.",
         ),
         updated = t(
-            "Terakhir diperbarui: 25 November 2026",
-            "Last updated: 25 November 2026",
+            "Terakhir diperbarui: 2 Desember 2026",
+            "Last updated: 2 December 2026",
         ),
         tocTitle = t("Daftar isi", "Contents"),
         otherLabel = t("Baca juga Kebijakan Privasi", "Also read the Privacy Policy"),
