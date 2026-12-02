@@ -81,6 +81,37 @@ class ActiveSectionTest {
     }
 
     @Test
+    fun tocClickPinOutranksTheEndOverride() {
+        // A click can land at max scroll on a short desktop page; the chosen section
+        // must stay active instead of jumping to the last one.
+        assertEquals(
+            8,
+            resolveActiveSectionIndex(
+                visibleSections = spans(8 to 100),
+                activationLinePx = line,
+                lastDocumentSection = 9,
+                atDocumentEnd = true,
+                pinnedSection = 8,
+            ),
+        )
+    }
+
+    @Test
+    fun pinOutsideTheDocumentIsIgnored() {
+        assertEquals(
+            9,
+            resolveActiveSectionIndex(
+                visibleSections = spans(9 to 100),
+                activationLinePx = line,
+                lastDocumentSection = 9,
+                atDocumentEnd = false,
+                pinnedSection = 42,
+            ),
+        )
+        assertEquals(0, resolveActiveSectionIndex(emptyList(), line, -1, false, pinnedSection = 0))
+    }
+
+    @Test
     fun documentEndRequiresNoForwardScrollAndSomeOffset() {
         assertFalse(isDocumentEnd(canScrollForward = true, firstVisibleItemIndex = 3, firstVisibleItemScrollOffset = 200))
         assertFalse(isDocumentEnd(canScrollForward = false, firstVisibleItemIndex = 0, firstVisibleItemScrollOffset = 0))
@@ -90,53 +121,46 @@ class ActiveSectionTest {
     }
 
     @Test
-    fun footerFillingTheEndZoneEndsDocumentWhileStillScrollable() {
-        // MacBook report: the footer entered the viewport before max scroll, so the
-        // highlight lagged one section behind the reader.
-        assertTrue(end(visible = 300, viewport = 832))
+    fun nearMaxScrollEndsDocumentWhileStillScrollable() {
+        // First report: ~40px before max scroll the last heading can no longer reach
+        // the reading line, so the highlight lagged one section behind.
+        assertTrue(end(remaining = 0))
+        assertTrue(end(remaining = 40))
+        assertTrue(end(remaining = 96))
+        assertFalse(end(remaining = 97))
     }
 
     @Test
-    fun footerSliverDoesNotEndDocument() {
-        // Second report: a peeking footer stole the highlight from the section on screen.
-        assertFalse(end(visible = 80, viewport = 832))
+    fun peekingFooterFarFromMaxKeepsTheReadingLine() {
+        // Second report: a footer sliver left ~280-310px of scroll, which is not the
+        // end of the document, so the highlight must stay on the section being read.
+        assertFalse(end(remaining = 276))
+        assertFalse(end(remaining = 310))
     }
 
     @Test
-    fun footerJustBelowEndZoneKeepsTheReadingLine() {
-        assertFalse(end(visible = 239, viewport = 832))
-        assertTrue(end(visible = 240, viewport = 832))
+    fun remainingScrollMatchesFooterGeometry() {
+        // Footer bottom is 268px below the viewport bottom.
+        assertEquals(268, remainingScrollPx(offsetPx = 700, sizePx = 400, viewportHeightPx = 832))
+        // Nearly scrolled out: 68px left.
+        assertEquals(68, remainingScrollPx(offsetPx = -200, sizePx = 1100, viewportHeightPx = 832))
+        // Footer entirely below the fold.
+        assertEquals(468, remainingScrollPx(offsetPx = 900, sizePx = 400, viewportHeightPx = 832))
+        // Content ends inside the viewport: already at the end.
+        assertEquals(0, remainingScrollPx(offsetPx = 10, sizePx = 50, viewportHeightPx = 832))
+        assertEquals(0, remainingScrollPx(offsetPx = 0, sizePx = 400, viewportHeightPx = 0))
     }
 
     @Test
-    fun endZoneIsThirtyPercentUntilTheCapApplies() {
-        assertEquals(210, endZonePx(viewportHeightPx = 700, capPx = 240))
-        assertEquals(240, endZonePx(viewportHeightPx = 832, capPx = 240))
-        assertEquals(240, endZonePx(viewportHeightPx = 1100, capPx = 240))
-        assertEquals(0, endZonePx(viewportHeightPx = 0, capPx = 240))
-    }
-
-    @Test
-    fun footerOverlapIsClampedToTheViewport() {
-        // Footer starts 132px above the bottom edge.
-        assertEquals(132, visibleOverlapPx(offsetPx = 700, sizePx = 400, viewportHeightPx = 832))
-        // Taller than the viewport: fully visible.
-        assertEquals(832, visibleOverlapPx(offsetPx = -200, sizePx = 1100, viewportHeightPx = 832))
-        // Below the fold.
-        assertEquals(0, visibleOverlapPx(offsetPx = 900, sizePx = 400, viewportHeightPx = 832))
-        assertEquals(0, visibleOverlapPx(offsetPx = 0, sizePx = 400, viewportHeightPx = 0))
-    }
-
-    @Test
-    fun unscrolledDocumentIgnoresAVisibleFooter() {
+    fun unscrolledDocumentIgnoresAReadingLineNearTheEnd() {
         // A document that fits on one screen must not be forced to its last section.
         assertFalse(
             isDocumentEnd(
                 canScrollForward = true,
                 firstVisibleItemIndex = 0,
                 firstVisibleItemScrollOffset = 0,
-                footerVisiblePx = 500,
-                endZonePx = 240,
+                remainingScrollPx = 10,
+                tolerancePx = 96,
             ),
         )
     }
@@ -148,15 +172,15 @@ class ActiveSectionTest {
 
     @Test
     fun scrollingUpReleasesTheEndOverride() {
-        assertEquals(8, active(spans(7 to -400, 8 to 108, 9 to 480), atEnd = end(visible = 200, viewport = 832)))
-        assertEquals(9, active(spans(7 to -400, 8 to -60, 9 to 100), atEnd = end(visible = 300, viewport = 832)))
+        assertEquals(8, active(spans(7 to -400, 8 to 108, 9 to 480), atEnd = end(remaining = 300)))
+        assertEquals(9, active(spans(7 to -400, 8 to -60, 9 to 100), atEnd = end(remaining = 40)))
     }
 
-    private fun end(visible: Int, viewport: Int) = isDocumentEnd(
+    private fun end(remaining: Int, tolerance: Int = 96) = isDocumentEnd(
         canScrollForward = true,
         firstVisibleItemIndex = 7,
         firstVisibleItemScrollOffset = 120,
-        footerVisiblePx = visible,
-        endZonePx = endZonePx(viewportHeightPx = viewport, capPx = 240),
+        remainingScrollPx = remaining,
+        tolerancePx = tolerance,
     )
 }

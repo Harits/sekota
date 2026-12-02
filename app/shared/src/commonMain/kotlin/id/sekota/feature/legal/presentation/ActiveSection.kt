@@ -32,8 +32,13 @@ internal fun resolveActiveSectionIndex(
     lastDocumentSection: Int,
     atDocumentEnd: Boolean,
     hasScrolledPastSections: Boolean = false,
+    pinnedSection: Int = -1,
 ): Int {
     if (lastDocumentSection < 0) return 0
+    // A TOC click keeps its target active until the reader scrolls again. On a short
+    // desktop page the target can sit at max scroll, where the end override would
+    // otherwise steal the highlight for the last section.
+    if (pinnedSection in 0..lastDocumentSection) return pinnedSection
     if (atDocumentEnd || hasScrolledPastSections) return lastDocumentSection
 
     val containing = visibleSections.lastOrNull { it.top <= activationLinePx }
@@ -42,27 +47,25 @@ internal fun resolveActiveSectionIndex(
 }
 
 /**
- * How much of the footer must be on screen before the document counts as finished.
+ * Pixels the list can still scroll before reaching the end, based on the last item.
  *
- * The footer is tall (~500px) and shows up long before max scroll, so "the footer is
- * visible at all" fires on a 1px sliver and steals the highlight from the section
- * being read. A third of the viewport, capped, needs the reader to actually be at the
- * bottom while staying well clear of a peeking footer.
+ * A footer-height sliver is not a signal that the reader is done: the footer is tall
+ * and appears long before max scroll, so "footer visible" fired while the reading
+ * line was still several sections up. What distinguished the reports was how close
+ * the list was to its maximum scroll, not how much footer was on screen.
  */
-internal fun endZonePx(viewportHeightPx: Int, capPx: Int): Int =
-    if (viewportHeightPx <= 0) 0 else minOf(viewportHeightPx * 3 / 10, capPx)
-
-/** Vertical overlap of an item with the viewport, clamped to `0..viewportHeight`. */
-internal fun visibleOverlapPx(offsetPx: Int, sizePx: Int, viewportHeightPx: Int): Int {
-    if (viewportHeightPx <= 0 || sizePx <= 0) return 0
-    val top = maxOf(offsetPx, 0)
-    val bottom = minOf(offsetPx + sizePx, viewportHeightPx)
-    return (bottom - top).coerceAtLeast(0)
+internal fun remainingScrollPx(offsetPx: Int, sizePx: Int, viewportHeightPx: Int): Int {
+    if (viewportHeightPx <= 0) return 0
+    return (offsetPx + sizePx - viewportHeightPx).coerceAtLeast(0)
 }
 
 /**
  * True when the document body is finished: the list cannot scroll further, or the
- * footer covers at least [endZonePx] of the viewport.
+ * reader is within [tolerancePx] of the end.
+ *
+ * The tolerance covers the last wheel notch: a reader a few dozen pixels from the
+ * bottom already sees the page as finished, and the last heading can no longer move
+ * up to the reading line. It must stay well below a peeking-footer sliver.
  *
  * The offset check keeps short documents that fit on one screen from being forced to
  * their last section.
@@ -71,11 +74,11 @@ internal fun isDocumentEnd(
     canScrollForward: Boolean,
     firstVisibleItemIndex: Int,
     firstVisibleItemScrollOffset: Int,
-    footerVisiblePx: Int = 0,
-    endZonePx: Int = Int.MAX_VALUE,
+    remainingScrollPx: Int = Int.MAX_VALUE,
+    tolerancePx: Int = 0,
 ): Boolean {
     val scrolled = firstVisibleItemIndex > 0 || firstVisibleItemScrollOffset > 0
     if (!scrolled) return false
     if (!canScrollForward) return true
-    return endZonePx > 0 && footerVisiblePx >= endZonePx
+    return tolerancePx > 0 && remainingScrollPx <= tolerancePx
 }

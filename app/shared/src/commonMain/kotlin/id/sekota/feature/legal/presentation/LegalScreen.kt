@@ -110,13 +110,25 @@ fun LegalScreen(
     val headerPx = with(density) { SekotaSpacing.navHeight.roundToPx() }
     val readingLinePx = headerPx + with(density) { 28.dp.roundToPx() }
     val sectionPadPx = with(density) { 24.dp.roundToPx() }
-    // Upper bound for the end-of-document zone, so a very tall viewport does not require
-    // an unreachable amount of footer before the last section is highlighted.
-    val endZoneCapPx = with(density) { 240.dp.roundToPx() }
+    // The reader counts as "at the end" once only about a wheel notch is left, so the
+    // last section is already highlighted right before max scroll. A peeking footer
+    // leaves far more than this.
+    val endTolerancePx = with(density) { 96.dp.roundToPx() }
     val firstSectionIndex = if (desktop) 1 else 2
     val lastSectionItemIndex = firstSectionIndex + doc.sections.lastIndex
     val footerIndex = lastSectionItemIndex + 2
     var tocHeightPx by remember { mutableIntStateOf(0) }
+    // Section chosen from the TOC. Kept active until the reader scrolls again, so a
+    // click that lands at max scroll does not get overridden to the last section.
+    var pinnedSection by remember { mutableIntStateOf(-1) }
+    var tocScrolling by remember { androidx.compose.runtime.mutableStateOf(false) }
+    LaunchedEffect(listState) {
+        androidx.compose.runtime.snapshotFlow { listState.isScrollInProgress }
+            .collect { scrolling ->
+                if (scrolling && !tocScrolling) pinnedSection = -1
+            }
+    }
+    LaunchedEffect(type) { pinnedSection = -1 }
 
     val visibleItems by remember {
         androidx.compose.runtime.derivedStateOf { listState.layoutInfo.visibleItemsInfo }
@@ -127,7 +139,7 @@ fun LegalScreen(
         lastSectionItemIndex,
         footerIndex,
         readingLinePx,
-        endZoneCapPx,
+        endTolerancePx,
     ) {
         androidx.compose.runtime.derivedStateOf {
             val visibleSections = visibleItems.mapNotNull { item ->
@@ -142,24 +154,22 @@ fun LegalScreen(
                     canScrollForward = listState.canScrollForward,
                     firstVisibleItemIndex = listState.firstVisibleItemIndex,
                     firstVisibleItemScrollOffset = listState.firstVisibleItemScrollOffset,
-                    // The footer is tall, so it appears well before max scroll. Counting its
-                    // visible height against an end zone keeps a peeking footer from stealing
-                    // the highlight while the reader is still two sections up.
-                    footerVisiblePx = visibleItems.firstOrNull { it.index == footerIndex }
+                    // Measure the distance left to max scroll from the footer item, not
+                    // how much footer is visible: the footer is tall and a sliver shows up
+                    // while the reader is still several sections up.
+                    remainingScrollPx = visibleItems.firstOrNull { it.index == footerIndex }
                         ?.let {
-                            visibleOverlapPx(
+                            remainingScrollPx(
                                 offsetPx = it.offset,
                                 sizePx = it.size,
                                 viewportHeightPx = listState.layoutInfo.viewportSize.height,
                             )
                         }
-                        ?: 0,
-                    endZonePx = endZonePx(
-                        viewportHeightPx = listState.layoutInfo.viewportSize.height,
-                        capPx = endZoneCapPx,
-                    ),
+                        ?: Int.MAX_VALUE,
+                    tolerancePx = endTolerancePx,
                 ),
                 hasScrolledPastSections = listState.firstVisibleItemIndex > lastSectionItemIndex,
+                pinnedSection = pinnedSection,
             )
         }
     }
@@ -213,13 +223,19 @@ fun LegalScreen(
         }
     }
     val scrollToSection: (Int) -> Unit = { index ->
+        pinnedSection = index
+        tocScrolling = true
         scope.launch {
             val item = firstSectionIndex + index
             val offset = -readingLinePx
-            if (reducedMotion) {
-                listState.scrollToItem(item, scrollOffset = offset)
-            } else {
-                listState.animateScrollToItem(item, scrollOffset = offset)
+            try {
+                if (reducedMotion) {
+                    listState.scrollToItem(item, scrollOffset = offset)
+                } else {
+                    listState.animateScrollToItem(item, scrollOffset = offset)
+                }
+            } finally {
+                tocScrolling = false
             }
         }
     }
