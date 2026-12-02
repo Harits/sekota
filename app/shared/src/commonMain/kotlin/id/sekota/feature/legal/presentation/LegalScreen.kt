@@ -110,6 +110,9 @@ fun LegalScreen(
     val headerPx = with(density) { SekotaSpacing.navHeight.roundToPx() }
     val readingLinePx = headerPx + with(density) { 28.dp.roundToPx() }
     val sectionPadPx = with(density) { 24.dp.roundToPx() }
+    // Upper bound for the end-of-document zone, so a very tall viewport does not require
+    // an unreachable amount of footer before the last section is highlighted.
+    val endZoneCapPx = with(density) { 240.dp.roundToPx() }
     val firstSectionIndex = if (desktop) 1 else 2
     val lastSectionItemIndex = firstSectionIndex + doc.sections.lastIndex
     val footerIndex = lastSectionItemIndex + 2
@@ -119,7 +122,13 @@ fun LegalScreen(
         androidx.compose.runtime.derivedStateOf { listState.layoutInfo.visibleItemsInfo }
     }
     // Keyed so a breakpoint or density change cannot keep captured indices.
-    val activeSection by remember(firstSectionIndex, lastSectionItemIndex, footerIndex, readingLinePx) {
+    val activeSection by remember(
+        firstSectionIndex,
+        lastSectionItemIndex,
+        footerIndex,
+        readingLinePx,
+        endZoneCapPx,
+    ) {
         androidx.compose.runtime.derivedStateOf {
             val visibleSections = visibleItems.mapNotNull { item ->
                 val section = item.index - firstSectionIndex
@@ -133,9 +142,22 @@ fun LegalScreen(
                     canScrollForward = listState.canScrollForward,
                     firstVisibleItemIndex = listState.firstVisibleItemIndex,
                     firstVisibleItemScrollOffset = listState.firstVisibleItemScrollOffset,
-                    // The footer is tall, so it shows up before max scroll; once it is on
-                    // screen the text is finished and the last section owns the highlight.
-                    trailingChromeVisible = visibleItems.any { it.index >= footerIndex },
+                    // The footer is tall, so it appears well before max scroll. Counting its
+                    // visible height against an end zone keeps a peeking footer from stealing
+                    // the highlight while the reader is still two sections up.
+                    footerVisiblePx = visibleItems.firstOrNull { it.index == footerIndex }
+                        ?.let {
+                            visibleOverlapPx(
+                                offsetPx = it.offset,
+                                sizePx = it.size,
+                                viewportHeightPx = listState.layoutInfo.viewportSize.height,
+                            )
+                        }
+                        ?: 0,
+                    endZonePx = endZonePx(
+                        viewportHeightPx = listState.layoutInfo.viewportSize.height,
+                        capPx = endZoneCapPx,
+                    ),
                 ),
                 hasScrolledPastSections = listState.firstVisibleItemIndex > lastSectionItemIndex,
             )

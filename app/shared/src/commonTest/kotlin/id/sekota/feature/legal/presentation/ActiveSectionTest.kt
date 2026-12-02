@@ -90,28 +90,73 @@ class ActiveSectionTest {
     }
 
     @Test
-    fun footerOnScreenCountsAsEndEvenWhileStillScrollable() {
-        // Reported bug: on a shorter viewport the footer appeared before max scroll, so
-        // the highlight stayed on the second-to-last section while the reader was done.
-        assertTrue(
-            isDocumentEnd(
-                canScrollForward = true,
-                firstVisibleItemIndex = 7,
-                firstVisibleItemScrollOffset = 120,
-                trailingChromeVisible = true,
-            ),
-        )
+    fun footerFillingTheEndZoneEndsDocumentWhileStillScrollable() {
+        // MacBook report: the footer entered the viewport before max scroll, so the
+        // highlight lagged one section behind the reader.
+        assertTrue(end(visible = 300, viewport = 832))
     }
 
     @Test
-    fun footerOnScreenDoesNotOverrideAnUnscrolledShortDocument() {
+    fun footerSliverDoesNotEndDocument() {
+        // Second report: a peeking footer stole the highlight from the section on screen.
+        assertFalse(end(visible = 80, viewport = 832))
+    }
+
+    @Test
+    fun footerJustBelowEndZoneKeepsTheReadingLine() {
+        assertFalse(end(visible = 239, viewport = 832))
+        assertTrue(end(visible = 240, viewport = 832))
+    }
+
+    @Test
+    fun endZoneIsThirtyPercentUntilTheCapApplies() {
+        assertEquals(210, endZonePx(viewportHeightPx = 700, capPx = 240))
+        assertEquals(240, endZonePx(viewportHeightPx = 832, capPx = 240))
+        assertEquals(240, endZonePx(viewportHeightPx = 1100, capPx = 240))
+        assertEquals(0, endZonePx(viewportHeightPx = 0, capPx = 240))
+    }
+
+    @Test
+    fun footerOverlapIsClampedToTheViewport() {
+        // Footer starts 132px above the bottom edge.
+        assertEquals(132, visibleOverlapPx(offsetPx = 700, sizePx = 400, viewportHeightPx = 832))
+        // Taller than the viewport: fully visible.
+        assertEquals(832, visibleOverlapPx(offsetPx = -200, sizePx = 1100, viewportHeightPx = 832))
+        // Below the fold.
+        assertEquals(0, visibleOverlapPx(offsetPx = 900, sizePx = 400, viewportHeightPx = 832))
+        assertEquals(0, visibleOverlapPx(offsetPx = 0, sizePx = 400, viewportHeightPx = 0))
+    }
+
+    @Test
+    fun unscrolledDocumentIgnoresAVisibleFooter() {
+        // A document that fits on one screen must not be forced to its last section.
         assertFalse(
             isDocumentEnd(
                 canScrollForward = true,
                 firstVisibleItemIndex = 0,
                 firstVisibleItemScrollOffset = 0,
-                trailingChromeVisible = true,
+                footerVisiblePx = 500,
+                endZonePx = 240,
             ),
         )
     }
+
+    @Test
+    fun maxScrollStillEndsDocumentWithoutFooterData() {
+        assertTrue(isDocumentEnd(canScrollForward = false, firstVisibleItemIndex = 2, firstVisibleItemScrollOffset = 0))
+    }
+
+    @Test
+    fun scrollingUpReleasesTheEndOverride() {
+        assertEquals(8, active(spans(7 to -400, 8 to 108, 9 to 480), atEnd = end(visible = 200, viewport = 832)))
+        assertEquals(9, active(spans(7 to -400, 8 to -60, 9 to 100), atEnd = end(visible = 300, viewport = 832)))
+    }
+
+    private fun end(visible: Int, viewport: Int) = isDocumentEnd(
+        canScrollForward = true,
+        firstVisibleItemIndex = 7,
+        firstVisibleItemScrollOffset = 120,
+        footerVisiblePx = visible,
+        endZonePx = endZonePx(viewportHeightPx = viewport, capPx = 240),
+    )
 }

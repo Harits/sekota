@@ -42,11 +42,27 @@ internal fun resolveActiveSectionIndex(
 }
 
 /**
- * True when the document body is finished: either the list cannot scroll further,
- * or the trailing chrome (footer) has entered the viewport. The second case matters
- * because the footer is tall enough to appear well before max scroll; without it the
- * highlight stays on the second-to-last section while the reader is already at the
- * end of the text.
+ * How much of the footer must be on screen before the document counts as finished.
+ *
+ * The footer is tall (~500px) and shows up long before max scroll, so "the footer is
+ * visible at all" fires on a 1px sliver and steals the highlight from the section
+ * being read. A third of the viewport, capped, needs the reader to actually be at the
+ * bottom while staying well clear of a peeking footer.
+ */
+internal fun endZonePx(viewportHeightPx: Int, capPx: Int): Int =
+    if (viewportHeightPx <= 0) 0 else minOf(viewportHeightPx * 3 / 10, capPx)
+
+/** Vertical overlap of an item with the viewport, clamped to `0..viewportHeight`. */
+internal fun visibleOverlapPx(offsetPx: Int, sizePx: Int, viewportHeightPx: Int): Int {
+    if (viewportHeightPx <= 0 || sizePx <= 0) return 0
+    val top = maxOf(offsetPx, 0)
+    val bottom = minOf(offsetPx + sizePx, viewportHeightPx)
+    return (bottom - top).coerceAtLeast(0)
+}
+
+/**
+ * True when the document body is finished: the list cannot scroll further, or the
+ * footer covers at least [endZonePx] of the viewport.
  *
  * The offset check keeps short documents that fit on one screen from being forced to
  * their last section.
@@ -55,8 +71,11 @@ internal fun isDocumentEnd(
     canScrollForward: Boolean,
     firstVisibleItemIndex: Int,
     firstVisibleItemScrollOffset: Int,
-    trailingChromeVisible: Boolean = false,
+    footerVisiblePx: Int = 0,
+    endZonePx: Int = Int.MAX_VALUE,
 ): Boolean {
     val scrolled = firstVisibleItemIndex > 0 || firstVisibleItemScrollOffset > 0
-    return scrolled && (!canScrollForward || trailingChromeVisible)
+    if (!scrolled) return false
+    if (!canScrollForward) return true
+    return endZonePx > 0 && footerVisiblePx >= endZonePx
 }
