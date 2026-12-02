@@ -119,7 +119,7 @@ fun LegalScreen(
         androidx.compose.runtime.derivedStateOf { listState.layoutInfo.visibleItemsInfo }
     }
     // Keyed so a breakpoint or density change cannot keep captured indices.
-    val activeSection by remember(firstSectionIndex, lastSectionItemIndex, readingLinePx) {
+    val activeSection by remember(firstSectionIndex, lastSectionItemIndex, footerIndex, readingLinePx) {
         androidx.compose.runtime.derivedStateOf {
             val visibleSections = visibleItems.mapNotNull { item ->
                 val section = item.index - firstSectionIndex
@@ -133,6 +133,9 @@ fun LegalScreen(
                     canScrollForward = listState.canScrollForward,
                     firstVisibleItemIndex = listState.firstVisibleItemIndex,
                     firstVisibleItemScrollOffset = listState.firstVisibleItemScrollOffset,
+                    // The footer is tall, so it shows up before max scroll; once it is on
+                    // screen the text is finished and the last section owns the highlight.
+                    trailingChromeVisible = visibleItems.any { it.index >= footerIndex },
                 ),
                 hasScrolledPastSections = listState.firstVisibleItemIndex > lastSectionItemIndex,
             )

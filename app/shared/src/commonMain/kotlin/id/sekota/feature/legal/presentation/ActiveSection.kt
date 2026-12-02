@@ -42,13 +42,21 @@ internal fun resolveActiveSectionIndex(
 }
 
 /**
- * True when the list is at the end and the first item is not still flush at the
- * top. The offset check covers documents that overflow by less than the height of
- * the first (hero) item, where item 0 stays first visible at max scroll.
+ * True when the document body is finished: either the list cannot scroll further,
+ * or the trailing chrome (footer) has entered the viewport. The second case matters
+ * because the footer is tall enough to appear well before max scroll; without it the
+ * highlight stays on the second-to-last section while the reader is already at the
+ * end of the text.
+ *
+ * The offset check keeps short documents that fit on one screen from being forced to
+ * their last section.
  */
 internal fun isDocumentEnd(
     canScrollForward: Boolean,
     firstVisibleItemIndex: Int,
     firstVisibleItemScrollOffset: Int,
-): Boolean = !canScrollForward &&
-    (firstVisibleItemIndex > 0 || firstVisibleItemScrollOffset > 0)
+    trailingChromeVisible: Boolean = false,
+): Boolean {
+    val scrolled = firstVisibleItemIndex > 0 || firstVisibleItemScrollOffset > 0
+    return scrolled && (!canScrollForward || trailingChromeVisible)
+}

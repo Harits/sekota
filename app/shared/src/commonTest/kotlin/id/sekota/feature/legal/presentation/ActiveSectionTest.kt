@@ -88,4 +88,30 @@ class ActiveSectionTest {
         // Short overflow: item 0 is still first, but the list is scrolled.
         assertTrue(isDocumentEnd(canScrollForward = false, firstVisibleItemIndex = 0, firstVisibleItemScrollOffset = 100))
     }
+
+    @Test
+    fun footerOnScreenCountsAsEndEvenWhileStillScrollable() {
+        // Reported bug: on a shorter viewport the footer appeared before max scroll, so
+        // the highlight stayed on the second-to-last section while the reader was done.
+        assertTrue(
+            isDocumentEnd(
+                canScrollForward = true,
+                firstVisibleItemIndex = 7,
+                firstVisibleItemScrollOffset = 120,
+                trailingChromeVisible = true,
+            ),
+        )
+    }
+
+    @Test
+    fun footerOnScreenDoesNotOverrideAnUnscrolledShortDocument() {
+        assertFalse(
+            isDocumentEnd(
+                canScrollForward = true,
+                firstVisibleItemIndex = 0,
+                firstVisibleItemScrollOffset = 0,
+                trailingChromeVisible = true,
+            ),
+        )
+    }
 }
