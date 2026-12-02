@@ -113,7 +113,7 @@ Lihat `08-sprint-plan.md` §Sprint 6.
 
 | ID | Item | Status |
 |---|---|---|
-| SP6-04 | Ganti 4 screenshot produk Sociara (masih ada tulisan SLO) | **menunggu tim design** — brief: `dist/permintaan-screenshot-sociara.zip` |
+| SP6-04 | Ganti 4 screenshot produk Sociara (masih ada tulisan SLO) | **selesai 1 Des 2026** — aset design terpasang (1280 px) |
 | SP6-05 | Base URL API kontak Android configurable | belum |
 | SP6-06 | Hint web saat ponsel memakai mode desktop | belum |
 | SP6-07 | Keputusan copy: "Pengelolaan data sosial", "Monitoring"/"Pemantauan" | butuh keputusan |

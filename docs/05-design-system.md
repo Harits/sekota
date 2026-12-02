@@ -26,12 +26,12 @@ Sumber kebenaran implementasi: `core/designsystem/` (`SekotaColors.kt`, `SekotaT
 | `Required` | `#C2410C` | Asterisk & error |
 
 Brush:
-- `BrandGradient` = linear 120°, Green → Cyan.
+- `BrandGradient` = linear diagonal (start kiri-atas `Offset.Zero` → end kanan-bawah `Offset.Infinite`, mengikuti ukuran bidang), Green → Cyan.
 - `BrandGradientSoft` = sama dengan alpha 12% (latar tile, pill layanan).
 - `DarkGradient` = Dark → `#0F2A3B`.
 - `CtaGradient` = Green → Cyan → `#2FBA9A` → Green (banner CTA).
 
-Kontras: Ink/Bg = 14,7:1; Ink2/Bg ≈ 6,1:1; OnDarkMuted/Dark ≈ 7,5:1; Cyan pada putih dipakai untuk aksen/besar, bukan teks kecil.
+Kontras (dihitung ulang dari token hex, WCAG 2.x): Ink/Bg = 16,8:1; Ink2/Bg ≈ 6,2:1; OnDarkMuted/Dark ≈ 8,7:1; Cyan pada putih dipakai untuk aksen/besar, bukan teks kecil.
 
 ## 2. Tipografi
 
@@ -87,10 +87,10 @@ Breakpoint (`WindowSize`): `Compact <600`, `Medium <860`, `Wide <1100`, `Expande
 | Nav links | tampil | tampil bila ≥860 | burger |
 | Hero | 2 kolom (1.2 : 1) | 1 kolom | 1 kolom |
 | Layanan/Cara kerja/Fitur | 4 / 3 kolom | 2 kolom | 1 kolom |
-| Platform | 2 kolom | 2 kolom | 1 kolom |
+| Platform | 2 kolom | 2 kolom (Wide), 1 kolom (Medium) | 1 kolom |
 | Buku | 6 kolom | 3 kolom | 2 kolom |
 | FAQ/Tentang | 2 kolom | 1 kolom | 1 kolom |
-| Footer | 4 kolom | 4 kolom | 1 kolom |
+| Footer | 4 kolom | 4 kolom (Wide), 1 kolom (Medium) | 1 kolom |
 
 ## 4. Radius, elevasi, border
 
@@ -132,7 +132,7 @@ Breakpoint (`WindowSize`): `Compact <600`, `Medium <860`, `Wide <1100`, `Expande
 | `FaqRow` | `landing/.../BooksPartnerFaqSections.kt` | Akordeon dengan role/state, border sian saat terbuka, ikon plus rotasi 45° |
 | `FormField` / `TopicField` | `contact/presentation/ContactScreen.kt` | `BasicTextField` kustom, error, placeholder, dropdown topik |
 | `SuccessPanel` | idem | Tile centang gradien 48dp, "Pesan terkirim.", nama/email pengunjung, tombol "Kirim pesan lain" (tanpa preview/mailto) |
-| `SekotaIcons` | `SekotaIcons.kt` | ±30 ikon stroke 1.75 + 6 ikon sektor filled gradient |
+| `SekotaIcons` | `SekotaIcons.kt` | 35 ikon stroke 1.75 + 6 ikon sektor filled gradient |
 | Book detail | `feature/books/presentation/BooksScreen.kt` | Cover 340dp (150/120 di tablet/mobile), author di bawah cover, kutipan panel sian, body 17/29, box heading mono uppercase, CTA primer + hint |
 | `LegalScreen` | `feature/legal/presentation/LegalScreen.kt` | Hero legal, TOC 240dp di kolom kiri (kartu di mobile), dokumen 720dp, heading bernomor mono, bullet gradien, tepi kiri 2dp aktif; TOC mulai di posisi alami, menempel di 108dp saat scroll, dan disembunyikan sebelum footer agar tidak bentrok |
 
@@ -140,14 +140,14 @@ Breakpoint (`WindowSize`): `Compact <600`, `Medium <860`, `Wide <1100`, `Expande
 
 | Interaksi | Durasi / easing |
 |---|---|
-| Reveal masuk | 700ms, delay 60–70ms per item |
+| Reveal masuk | 700ms; delay 60–70ms per item daftar, 80ms per baris hero |
 | Hover lift kartu | 400–450ms, FastOutSlowIn |
 | Tile ikon saat kartu hover | 500ms, rotasi −8°, skala 1,06 |
 | Tombol hover | gradien 500ms, sheen 800ms, lift 300ms, panah 3dp; tekan 0,98 dalam 140ms |
-| Sampul buku hover | tilt pointer rotY ±10°/rotX ±8°, lift 6dp 150ms, shine 1000ms, shadow 600ms |
+| Sampul buku hover | tilt pointer rotY ±10°/rotX ±8° (tween 150ms), lift 6dp langsung, shine 1000ms, shadow 600ms |
 | Kartu fitur produk | lift 4dp + border sian 400ms; tile ikon −8°/1,06 500ms |
 | Tab galeri produk | hover latar putih; aktif putih + border sian + shadow halus |
-| Kartu platform lain | lift 4dp + border sian 500ms; panah "Pelajari" 2dp diagonal |
+| Kartu platform lain | lift 4dp + border sian 400ms; panah "Pelajari" statis (animasi 2dp diagonal hanya di tile Platform landing) |
 | Banner CTA | gradien 14s bolak-balik; cincin pulse 6s (3s per arah) |
 | Marquee | 42s linear, loop |
 | Highlight suite | 2.600ms |

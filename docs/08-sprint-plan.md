@@ -78,9 +78,9 @@ Metode: sprint satu minggu (dapat dikompres menjadi beberapa hari), hasil setiap
 
 | Deliverable | Status |
 |---|---|
-| Unit test domain & view model | ✅ 69 test non-UI (JVM) |
+| Unit test domain & view model | ✅ 77 test non-UI (JVM) |
 | UI test Compose | ✅ 8 test |
-| Test Wasm | ✅ 69 test |
+| Test Wasm | ✅ 77 test |
 | Test server (health + kontak + FormSubmit) | ✅ 6 test |
 | Skrip laporan Markdown | ✅ `scripts/test-report.ps1` |
 | Build Android + Desktop | ✅ `assembleDebug`, `compileKotlin` |
@@ -108,7 +108,7 @@ Metode: sprint satu minggu (dapat dikompres menjadi beberapa hari), hasil setiap
 | Banner CTA: gradien 4 stop beranimasi + cincin pulse | ✅ |
 | API `POST /api/contact` + SMTP + status terkirim/gagal | ✅ |
 | Halaman Privasi & Syarat Ketentuan (ID/EN, TOC, 10/12 bagian) | ✅ |
-| Test: 77 JVM + 69 Wasm + 6 server (152) | ✅ |
+| Test: 85 JVM + 77 Wasm + 6 server (168) | ✅ |
 | Verifikasi visual hover + submit kontak nyata (API 202, email masuk SMTP sink) | ✅ |
 
 **DoD:** semua test hijau; screenshot hover/kontak tersimpan; tidak ada status sukses palsu.
@@ -126,7 +126,7 @@ Metode: sprint satu minggu (dapat dikompres menjadi beberapa hari), hasil setiap
 | Mailer alternatif FormSubmit (`SEKOTA_FORMSUBMIT_TO`) untuk uji tanpa SMTP, dengan catatan aktivasi/Spam | ✅ |
 | Perbaikan highlight TOC item terakhir + scroll-spy berbasis reading line | ✅ |
 | Deployment Docker/Podman Compose untuk development, staging, produksi | ✅ |
-| Test tur otomatis, FormSubmit, dan scroll-spy; total 152 test hijau | ✅ |
+| Test tur otomatis, FormSubmit, dan scroll-spy; total 168 test hijau | ✅ |
 
 ## Sprint 6 — Backlog (belum dikerjakan)
 
@@ -143,7 +143,7 @@ Metode: sprint satu minggu (dapat dikompres menjadi beberapa hari), hasil setiap
 | SP5-09 | iOS & Android visual/interaction test | Keyakinan multiplatform | L |
 | SP5-10 | Analytics & consent | Pengukuran | M |
 | SP5-11 | Migrasi `LocalClipboardManager` → `LocalClipboard` | Hilangkan deprecation | XS |
-| SP5-12 | Halaman Privasi & Syarat | Legal | S |
+| ~~SP5-12~~ | ~~Halaman Privasi & Syarat~~ — **selesai** (Sprint 5) | Legal | S |
 | ~~SP6-04~~ | ~~Ganti 4 screenshot produk Sociara agar bebas istilah SLO~~ — **selesai 1 Des 2026** | Konsistensi copy produk | S |
 | SP6-05 | Base URL API kontak Android configurable (BuildConfig/Gradle property) | Form kontak jalan di perangkat fisik & staging | S |
 | SP6-06 | Hint web sekali muncul saat ponsel memakai mode desktop | Keterbacaan di 980px | S |
@@ -164,9 +164,9 @@ Empat file yang diganti:
 | File | Ukuran acuan | Lokasi pemakaian |
 |---|---|---|
 | `dash_sociara.jpg` | 1064 × 592 | Gambar hero halaman produk |
-| `shot_sociara_1.jpg` | 1440 × 1380 | Galeri tab 1 |
-| `shot_sociara_2.jpg` | 1440 × 900 | Galeri tab 2 |
-| `shot_sociara_3.jpg` | 1440 × 900 | Galeri tab 3 |
+| `shot_sociara_1.jpg` | 1280 × 1227 | Galeri tab 1 |
+| `shot_sociara_2.jpg` | 1280 × 800 | Galeri tab 2 |
+| `shot_sociara_3.jpg` | 1280 × 800 | Galeri tab 3 |
 
 Brief lengkap untuk tim design: `dist/permintaan-screenshot-sociara.zip`
 (`00-BACA-DULU.md` + aset saat ini + bukti tampilan). Situs memakai `ContentScale.Fit`, jadi

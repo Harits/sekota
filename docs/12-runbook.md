@@ -24,7 +24,7 @@ JS fallback (browser lama): `.\gradlew.bat :app:webApp:jsBrowserDevelopmentRun`.
 ```powershell
 .\scripts\dev-web.ps1            # nyalakan: mesin Podman, stack, tunnel -> http://127.0.0.1:8090
 .\scripts\dev-web.ps1 -Build     # + build ulang Wasm dulu (setelah mengubah UI/copy)
-.\scripts\dev-web.ps1 -Rebuild   # + build ulang image container
+.\scripts\dev-web.ps1 -Rebuild   # build ulang Wasm + image container
 .\scripts\dev-web.ps1 -Stop      # matikan tunnel dan stack
 ```
 
@@ -111,12 +111,12 @@ Laporan HTML: `app/shared/build/reports/tests/jvmTest/index.html`.
 # 2. jalankan skrip screenshot
 cd tools\visual
 npm install          # sekali saja (puppeteer-core)
-node shots.mjs       # landing 1920x1080, 1440x1000, 900x1100, 390x844
+node shots.mjs       # produk (hover/tab), legal, kontak, buku → build/verify/ (URL tetap 127.0.0.1:8765)
 node pages.mjs       # produk/kontak/buku/privacy/terms/EN/preset/anchor via hash, dengan assertion data-route
 node a11y.mjs        # keyboard PageDown, document lang, browser back, reduced motion
 ```
 
-Hasil: `docs/screenshots/`. Ubah URL dengan `$env:URL="http://127.0.0.1:8765/"` bila port berbeda.
+`pages.mjs` dan `a11y.mjs` menulis ke `docs/screenshots/` dan menerima `$env:URL="http://127.0.0.1:8765/"` bila port berbeda; `shots.mjs` menulis ke `build/verify/` dengan URL tetap.
 Chrome yang dipakai: `C:\Program Files\Google\Chrome\Application\chrome.exe` (ubah konstanta `CHROME` di skrip bila perlu).
 
 ## 8. Regenerasi aset & konten

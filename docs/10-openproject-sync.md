@@ -20,11 +20,11 @@ Skill yang tersedia di sesi ini: `sekotasinergiindonesia-pmo` (OpenProject PMO �
 
 | Artefak lokal | Tipe work package | Judul |
 |---|---|---|
-| Sprint 0–5 | Epic / Milestone | `Sprint N — <tujuan>` |
+| Sprint 0–5b | Epic / Milestone | `Sprint N — <tujuan>` |
 | Setiap FR (M/S) | Task | `FR-xx <ringkasan requirement>` |
 | Setiap use case | Sub-task atau deskripsi task | `UC-xx <nama>` |
 | Setiap bug/regresi | Bug | `<gejala> — <layar>` |
-| Backlog Sprint 5 | Task | `SP5-xx <item>` |
+| Backlog Sprint 6 | Task | `SP5-xx`/`SP6-xx <item>` |
 | Dokumen | Wiki page / attachment | `Analisis Desain`, `Arsitektur`, `Design System`, `Test Strategy` |
 
 **Hubungan:** Epic Sprint → Task FR → Sub-task UC. Task FR menautkan dokumen traceability dan test yang membuktikannya.
@@ -47,10 +47,10 @@ Status: Done
 
 1. Baca project & workflow yang ada (`sekotasinergiindonesia-pmo`).
 2. Konfirmasi project tujuan dan izin menulis.
-3. Buat Epic Sprint 0–4 (status Done) dan Sprint 5 (New).
-4. Buat task FR-01..FR-22, hubungkan ke Epic sprint.
+3. Buat Epic Sprint 0–4 (status Done), Sprint 5 dan 5b (status Done), serta Sprint 6 (New).
+4. Buat task FR-01..FR-26, hubungkan ke Epic sprint.
 5. Lampirkan/tautkan dokumen wiki: analisis, requirement, arsitektur, design system, test strategy.
-6. Buat backlog SP5-01..SP5-12 sebagai task Sprint 5.
+6. Buat backlog aktif (SP5-04..SP5-11 dan SP6-01..SP6-07; SP6-04 sudah selesai) sebagai task Sprint 6.
 7. Verifikasi jumlah & status; simpan ID work package di `docs/openproject-map.md` (dibuat saat sinkronisasi).
 
 ## 5. Yang tidak akan dilakukan tanpa persetujuan

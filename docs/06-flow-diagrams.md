@@ -22,7 +22,8 @@ flowchart TD
     F -->|selesai / tulis ulang| F
     F -->|catatan privasi| L
     L -->|Baca juga / tautan silang| L
-    L -->|email / Hubungi Kami| F
+    L -->|email (mailto)| Ext[Klien email]
+    L -->|Hubungi Kami| F
     L -->|logo / nav| C
 ```
 
@@ -66,11 +67,11 @@ flowchart TD
     B --> C{ContactValidator}
     C -->|invalid| D[Tampilkan error per field]
     D --> A
-    C -->|valid| E[SubmitContactMessage]
-    E --> F[Bangun subject/body]
-    F --> G[SendContactMessage -> POST /api/contact]
-    G -->|2xx| H[sent = true, SuccessPanel]
-    G -->|gagal/timeout/503| I[failed = true + pesan error]
+    C -->|valid| G[SendContactMessage]
+    G --> E[SubmitContactMessage: susun subject/body]
+    E --> F[ContactGateway -> POST /api/contact]
+    F -->|2xx| H[sent = true, SuccessPanel]
+    F -->|gagal/timeout/503| I[failed = true + pesan error]
     I --> A
     H --> J[Kirim pesan lain -> reset]
 ```
@@ -105,13 +106,15 @@ flowchart LR
 ```mermaid
 stateDiagram-v2
     [*] --> Tab0
-    Tab0 --> Tab1: klik tab 2
-    Tab1 --> Tab2: klik tab 3 (Sociara)
-    Tab2 --> Tab0: klik tab 1
+    Tab0 --> Tab1: tour 6 dtk / klik tab 2
+    Tab1 --> Tab2: tour 6 dtk / klik tab 3
+    Tab2 --> Tab0: tour 6 dtk / klik tab 1
     Tab1 --> Tab0: klik tab 1
 ```
 
 State disimpan di `ProductViewModel.selectedScreen`; indeks di luar rentang diabaikan.
+`autoAdvance` aktif sejak awal dan memajukan satu tab setiap 6 detik; `selectScreen()`
+mematikannya, dan `LocalReducedMotion` membatalkan timer.
 
 ## 7. Scroll & chrome
 
@@ -122,7 +125,7 @@ sequenceDiagram
     participant AS as AppState
     participant H as SiteHeader
     L-->>LS: (firstVisibleItemIndex, offset)
-    LS->>AS: chromeSolid = index>0 atau offset>12
+    LS->>AS: chromeSolid = index>0 atau offset<-12
     LS->>AS: activeAnchor = section key
     AS-->>H: recompose (solid, underline)
 ```

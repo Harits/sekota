@@ -8,7 +8,7 @@ Tujuan: setiap perubahan menghasilkan laporan otomatis yang bisa dibaca tanpa me
                  ┌──────────────────────────┐
                  │  Visual / E2E (Puppeteer) │  screenshot desktop & mobile
                  ├──────────────────────────┤
-                 │  UI Compose (runComposeUiTest) │  6 smoke/interaction tests
+                 │  UI Compose (runComposeUiTest) │  8 smoke/interaction tests
                  ├──────────────────────────┤
                  │  ViewModel & katalog     │  StateFlow, bilingual, navigasi
                  ├──────────────────────────┤
@@ -39,7 +39,7 @@ Tujuan: setiap perubahan menghasilkan laporan otomatis yang bisa dibaca tanpa me
 | Kelengkapan konten ID/EN | `ContentCatalogTest` (6) | Integrasi katalog |
 | Deep link & URL | `HashRouteTest` (8) | Unit |
 | Kelengkapan dokumen legal ID/EN, ID unik, tautan | `LegalCatalogTest` (4) | Integrasi katalog |
-| Scroll-spy TOC: akhir dokumen, reading line, klik, dokumen pendek | `ActiveSectionTest` (13) | Unit |
+| Scroll-spy TOC: akhir dokumen, reading line, klik, dokumen pendek | `ActiveSectionTest` (21) | Unit |
 | Landing render | `SekotaUiTest.landingRendersHero` | UI |
 | Toggle bahasa | `SekotaUiTest.languageToggleSwitchesToEnglish` | UI |
 | FAQ interaksi | `SekotaUiTest.faqOpensOnClick` | UI |
@@ -50,16 +50,17 @@ Tujuan: setiap perubahan menghasilkan laporan otomatis yang bisa dibaca tanpa me
 | Halaman produk | `SekotaUiTest.productPageRendersHeadline` | UI |
 | Halaman buku | `SekotaUiTest.booksPageRendersHero` | UI |
 | Halaman privasi | `SekotaUiTest.privacyPageRendersPolicy` | UI |
+| Halaman syarat | `SekotaUiTest.termsPageRendersTerms` | UI |
 | Server health + kontak + FormSubmit | `server/.../ApplicationTest` (6) | Integration |
-| Visual landing | `tools/visual/shots.mjs` | E2E visual |
-| Visual produk/kontak/buku/EN | `tools/visual/pages.mjs` | E2E visual |
+| Visual produk (hover/tab), legal, kontak, buku | `tools/visual/shots.mjs` (menulis ke `build/verify/`, URL tetap `127.0.0.1:8765`) | E2E visual |
+| Visual produk/kontak/buku/privacy/terms/EN/preset/anchor | `tools/visual/pages.mjs` (menulis ke `docs/screenshots/`) | E2E visual |
 
 ## 3. Hasil terakhir
 
 | Suite | Jumlah | Lulus | Gagal |
 |---|---|---|---|
-| Shared JVM (unit + VM + katalog + 8 UI) | 77 | 77 | 0 |
-| Shared Wasm (unit + VM + katalog) | 69 | 69 | 0 |
+| Shared JVM (unit + VM + katalog + 8 UI) | 85 | 85 | 0 |
+| Shared Wasm (unit + VM + katalog) | 77 | 77 | 0 |
 | Server (health + kontak + FormSubmit) | 6 | 6 | 0 |
 
 Detail per suite ada di [11-test-report.md](11-test-report.md) (dibuat ulang oleh skrip).
@@ -91,12 +92,12 @@ Detail per suite ada di [11-test-report.md](11-test-report.md) (dibuat ulang ole
 .\gradlew.bat :app:webApp:wasmJsBrowserDistribution
 # jalankan server statis dari app/webApp/build/dist/wasmJs/productionExecutable
 cd tools\visual
-node shots.mjs     # landing 1920, 1440, 900, 390
-node pages.mjs     # produk, kontak, preset, buku, EN, anchor, product switch (assert data-route)
-node a11y.mjs      # keyboard scroll, document lang, browser back, reduced motion
+node shots.mjs     # produk (hover/tab), legal, kontak, buku → build/verify/; URL tetap 127.0.0.1:8765
+node pages.mjs     # produk, kontak, preset, buku, EN, anchor, product switch (assert data-route) → docs/screenshots/
+node a11y.mjs      # keyboard scroll, document lang, browser back, reduced motion → docs/screenshots/
 ```
 
-Screenshot disimpan di `docs/screenshots/` untuk 390dp (mobile), 900dp (tablet), 1440dp (desktop), dan 1920dp (referensi desain). Kriteria lulus:
+`pages.mjs` dan `a11y.mjs` menerima `$env:URL` dan menulis ke `docs/screenshots/` untuk 390dp (mobile), 900/1000dp (tablet), dan 1440dp (desktop). `shots.mjs` memakai URL tetap dan menulis ke `build/verify/`. Kriteria lulus:
 - Tidak ada scroll horizontal pada 390dp.
 - Tidak ada teks terpotong pada konten penting (suite row mobile sudah full text).
 - Header/footer tidak overlap.
@@ -118,7 +119,7 @@ Screenshot disimpan di `docs/screenshots/` untuk 390dp (mobile), 900dp (tablet),
 |---|---|---|
 | Domain & view model | 100% use case/validator | ✅ |
 | Katalog konten | 100% kunci utama diperiksa | ✅ (representatif) |
-| UI | Smoke + interaksi kritis | ✅ 6 test |
+| UI | Smoke + interaksi kritis | ✅ 8 test |
 | E2E browser | Semua rute & form | ⚠️ visual + submit kontak manual terbukti (API 202, email masuk SMTP sink) |
 | iOS/Android UI | Smoke di device | ❌ backlog |
 | Aksesibilitas | Keyboard, lang, reduced motion | ✅ otomatis dasar; audit screen reader lanjutan backlog |

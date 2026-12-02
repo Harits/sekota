@@ -68,7 +68,7 @@ Catatan: Mermaid tidak memiliki notasi UML use case native; diagram di atas mema
 | UC-08 | Menghubungi Sekota | Pengunjung | Mengirim pesan/demo | Must | Contact |
 | UC-09 | Mencari jawaban FAQ | Pengunjung | Menjawab keberatan umum | Must | Landing |
 | UC-10 | Mendarat dengan preset | Pengunjung | Formulir sudah terisi dari konteks produk/buku/mitra | Should | Product/Books → Contact |
-| UC-11 | Membaca kebijakan privasi & syarat | Pengunjung | Memahami pemrosesan data dan ketentuan situs | Should | Privacy / Terms |
+| UC-11 | Membaca kebijakan privasi & syarat | Pengunjung | Memahami pemrosesan data dan ketentuan situs | Must | Privacy / Terms |
 
 ## Relasi requirement → use case
 

@@ -94,7 +94,7 @@ Implementasi Compose memakai `WindowSize`: `Compact <600`, `Medium <860`, `Wide 
 
 1. **Formulir kontak memakai API + SMTP.** Desain menyerahkan `sendMessage(data)` ke tim developer; implementasinya adalah `POST /api/contact` di modul `:server` (Jakarta Mail ke `info@sekota.id`). Status sukses hanya tampil setelah server menerima pesan; kegagalan menampilkan error dan email langsung. Kredensial SMTP tidak disimpan di repo.
 2. **Routing** memakai router internal (`AppNavigator`) + hash routing web (`#/id/...`, `#/en/...`), sehingga deep link, refresh, dan browser back/forward bekerja.
-3. **Animasi** reveal/hover/count-up diporting; blur backdrop nav diganti overlay putih 97% karena dukungan blur lintas target tidak seragam.
+3. **Animasi** reveal/hover/count-up diporting; blur backdrop nav diganti latar putih opaque penuh (bukan 97%) karena teks halaman sempat tampak abu-abu di belakang logo.
 4. **Marquee** memakai ikon vektor hasil tracing; tampilan identik secara semantik.
 5. **Halaman buku** diakses lewat kartu buku (anchor), sesuai perilaku tautan sumber `buku.html#anchor`.
 6. **Bahasa Inggris** memakai copy dari `en/*.html`; istilah yang di sumber tetap Inggris (mis. "Early Partner Program") dipertahankan.
@@ -112,6 +112,6 @@ Implementasi Compose memakai `WindowSize`: `Compact <600`, `Medium <860`, `Wide 
 | 4 halaman produk | ✅ | Struktur & konten dari masing-masing HTML |
 | Halaman buku | ✅ | 6 buku + trilogi + CTA |
 | Formulir kontak | ✅/⚠️ | Validasi & status sukses sama; pengiriman butuh kredensial SMTP/endpoint di produksi |
-| Animasi | ✅/⚠️ | Reveal, hover, marquee, count-up, reduced-motion; parallax grid & tilt 3D belum |
+| Animasi | ✅/⚠️ | Reveal, hover, marquee, count-up, reduced-motion, tilt 3D sampul buku; parallax grid belum |
 | URL per halaman | ✅ | Hash routing, deep link, browser back/forward; termasuk `#/id/privacy` dan `#/id/terms` |
 | SEO/SSR | ⚠️ | Meta dasar ada; Compose Wasm merender di canvas, SSR/prerender belum |

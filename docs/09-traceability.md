@@ -28,8 +28,8 @@
 | FR-24 | UC-01/03 | root key handler, focus rings | `a11y.mjs` (PageDown) | `a11y-reduced-motion` |
 | FR-25 | UC-01/04 | `LocalReducedMotion`, `Reveal`, marquee, highlight | `a11y.mjs` (emulated reduce) | `a11y-reduced-motion` |
 | FR-26 | UC-11 | `LegalScreen`, `LegalCatalog`, footer links, contact hint | `LegalCatalogTest`, `HashRouteTest.legalRoutesRoundTrip`, `SekotaUiTest.privacyPageRendersPolicy`, `pages.mjs` | `privacy-top`, `terms-top`, `privacy-390-top` |
-| NFR-02 | — | build web | build sukses | ukuran bundle di 00 |
-| NFR-05 | — | test suite | 63 JVM + 55 Wasm + 5 server | `11-test-report.md` |
+| NFR-02 | — | build web | build sukses | ukuran bundle di 01 (NFR-02) / `11-test-report.md` |
+| NFR-05 | — | test suite | 85 JVM + 77 Wasm + 6 server | `11-test-report.md` |
 | NFR-08 | UC-08 | API kontak + SMTP, status sukses/gagal | test VM, UI, endpoint, submit browser | `SendContactMessage`, `HttpContactGateway`, `SmtpMailer` |
 | NFR-09 | — | `App()` common | build Android/desktop/web/wasm | laporan build |
 
@@ -46,4 +46,4 @@
 | `HashRouteTest` | FR-23 |
 | `ContentCatalogTest` | FR-03, FR-07, FR-11, FR-17, FR-21 |
 | `SekotaUiTest` | FR-01, FR-07, FR-09, FR-11, FR-14, FR-18 |
-| `ApplicationTest` (server) | NFR-09 (server tetap sehat) |
+| `ApplicationTest` (server) | FR-16, NFR-08 |

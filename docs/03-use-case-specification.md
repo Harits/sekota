@@ -83,7 +83,7 @@ Format: aktor, tujuan, prakondisi, pemicu, alur utama, alur alternatif, pascakon
   1. Sistem menampilkan 4 kartu layanan: nomor, ikon, judul, tagline, 3 poin, pill platform.
   2. Klik kartu/baris membuka `Route.Product(slug)`.
   3. Halaman produk dimuat dari `ProductCatalog`.
-- **Alternatif:** Baris suite hanya menyorot saat hover/rotasi, klik tetap membuka produk.
+- **Alternatif:** Baris suite menyala saat rotasi otomatis (±2,6 detik) atau setelah diklik; klik membuka produk.
 - **Pascakondisi:** Detail produk tampil (UC-06).
 - **Bukti:** `ContentCatalogTest.landingHasTheDesignedSections`, `ProductViewModelTest.everyPlatformHasDetail`, screenshot product.
 
@@ -98,7 +98,7 @@ Format: aktor, tujuan, prakondisi, pemicu, alur utama, alur alternatif, pascakon
 - **Alur utama:**
   1. Hero: breadcrumb, logo, pill layanan, headline, lead, CTA demo/fitur, tangkapan layar pertama.
   2. Masalah (3), Fitur (6), Galeri (tab), Alur (4), Audiens & layanan terkait.
-  3. Klik tab galeri mengganti judul, deskripsi, dan gambar.
+  3. Galeri berganti otomatis setiap 6 detik; klik tab mengganti judul, deskripsi, dan gambar lalu menghentikan tour. Tour nonaktif saat `prefers-reduced-motion`.
   4. Klik "Lihat Fitur" menggulir ke bagian fitur.
   5. Klik demo membuka kontak dengan preset `demo-{slug}`.
   6. Platform lain menampilkan 3 produk lainnya.
@@ -146,7 +146,7 @@ Format: aktor, tujuan, prakondisi, pemicu, alur utama, alur alternatif, pascakon
   - **7a.** Pengunjung klik "Kirim pesan lain" → form kosong kembali.
 - **Pascakondisi:** Pesan diterima server dan diteruskan ke SMTP, atau pengunjung diberi jalur email langsung saat gagal.
 - **Data:** `ContactForm`, `ContactValidation`, `ContactDraft`, `ContactMessage`, `ContactCatalog`.
-- **Bukti:** `ContactValidatorTest`, `SubmitContactMessageTest`, `ContactViewModelTest` (sukses/gagal), `SekotaUiTest.contactFormValidatesAndSubmits`, `ApplicationTest` (5), screenshot `contact-*`, email `.eml` hasil SMTP sink lokal.
+- **Bukti:** `ContactValidatorTest`, `SubmitContactMessageTest`, `ContactViewModelTest` (sukses/gagal), `SekotaUiTest.contactFormValidatesAndSubmits`, `ApplicationTest` (6, memakai `RecordingMailer` dan HTTP sink lokal), screenshot `contact-*`.
 
 ---
 
@@ -160,7 +160,7 @@ Format: aktor, tujuan, prakondisi, pemicu, alur utama, alur alternatif, pascakon
   1. Pertanyaan pertama terbuka secara default.
   2. Klik pertanyaan lain menutup yang lama dan membuka yang baru.
   3. Klik pertanyaan terbuka menutupnya.
-- **Alternatif:** Kartu email di kiri menuju `mailto:`.
+- **Alternatif:** Kartu email di kiri hanya menampilkan alamat; jalur `mailto:` tersedia dari kartu email langsung di halaman Kontak dan dari footer.
 - **Pascakondisi:** Pengunjung mendapat jawaban atau menghubungi (UC-08).
 - **Bukti:** `SekotaUiTest.faqOpensOnClick`, `LandingViewModelTest.faq*`, screenshot FAQ.
 

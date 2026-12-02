@@ -23,5 +23,5 @@ Folder ini adalah sumber kebenaran untuk requirement, arsitektur, desain, penguj
 ## Ringkasan status
 
 - Sprint 0–5b selesai: fondasi, design system, landing page, 4 halaman produk, halaman buku, halaman kontak, ID/EN, halaman legal, serta deployment Compose untuk development/staging/produksi.
-- Test otomatis: **152 test, 0 gagal** — 77 JVM (termasuk 8 UI Compose), 69 Wasm, 6 server; verifikasi visual desktop/tablet/mobile dan pemeriksaan keyboard/`prefers-reduced-motion` tersimpan di [`screenshots/`](screenshots/).
+- Test otomatis: **168 test, 0 gagal** — 85 JVM (termasuk 8 UI Compose), 77 Wasm, 6 server; verifikasi visual desktop/tablet/mobile dan pemeriksaan keyboard/`prefers-reduced-motion` tersimpan di [`screenshots/`](screenshots/). Angka terbaru ada di [`11-test-report.md`](11-test-report.md).
 - Sinkronisasi OpenProject belum dilakukan; lihat [10-openproject-sync.md](10-openproject-sync.md).

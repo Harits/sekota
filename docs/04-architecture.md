@@ -30,9 +30,11 @@ app/
   AppState.kt                  bahasa, status header, router
   navigation/Route.kt          Home / Product / Books(anchor) / Contact(preset) / Privacy / Terms
   navigation/AppNavigator.kt   stack, back, pending anchor
+  navigation/HashRoute.kt      parse/encode hash URL (termasuk alias privasi/syarat)
   chrome/SiteHeader.kt         nav fixed, toggle bahasa, menu mobile
   chrome/SiteFooter.kt         footer lintas halaman
   di/AppModule.kt              binding Koin
+  platform/                    HashRouting, ReducedMotion, WebDocument, WebKeyboard (expect/actual)
 core/
   model/                       Language, LText, ProductSlug, BookSlug, IconKey
   content/SiteContent.kt       copy bersama (nav, footer, nama produk)
@@ -52,7 +54,7 @@ feature/
     data/     BooksCatalog, StaticBooksRepository
     presentation/ BooksScreen
   contact/
-    domain/   ContactForm, validator, SubmitContactMessage, ContactGateway
+    domain/   ContactForm, ContactValidator, SubmitContactMessage, SendContactMessage, ContactGateway
     data/     ContactCatalog, prefill, HttpContactGateway
     presentation/ ContactViewModel, ContactScreen
   legal/
@@ -128,7 +130,10 @@ sequenceDiagram
 | `GetBooks` | — | `BooksScreen` |
 | `ContactRepository` | `StaticContactRepository` | `GetContactContent` |
 | `GetContactContent` | — | `ContactScreen` (copy + preset) |
-| `SubmitContactMessage` | — | `ContactViewModel` |
+| `ContactGateway` | `HttpContactGateway` | `SendContactMessage` |
+| `SendContactMessage` | — | `ContactViewModel` (memakai `SubmitContactMessage` untuk validasi + subject/body) |
+| `LegalRepository` | `StaticLegalRepository` | `GetLegalDoc` |
+| `GetLegalDoc` | — | `LegalScreen` |
 
 - Koin dimulai dengan `KoinApplication { modules(appModule) }` di `App()`.
 - View model dibuat dengan `remember { ... }` di layar (bukan `koinViewModel`) agar tidak bergantung pada `ViewModelStoreOwner` platform; dependensi tetap berasal dari Koin (`koinInject`).
@@ -143,7 +148,7 @@ Yang dipakai: **MVVM dengan intent-style methods**.
 | Layar | State holder | Alasan |
 |---|---|---|
 | Landing | `LandingViewModel` (`StateFlow<LandingUiState>`) | Interaksi terbatas: highlight rotasi + akordeon FAQ. |
-| Product | `ProductViewModel` | Hanya pemilihan tab galeri. |
+| Product | `ProductViewModel` | Seleksi tab galeri + auto-tour 6 detik; pilihan manual menghentikan tour, timer mati saat `LocalReducedMotion`. |
 | Contact | `ContactViewModel` | Form + validasi + status submit adalah alur state paling kompleks. |
 | Books | Tanpa VM | Konten statis; satu-satunya state adalah scroll/anchor yang dikelola UI. |
 | Shell | `AppState` | Bahasa, status header, dan router bersifat aplikasi, bukan milik satu fitur. |
@@ -196,7 +201,7 @@ stateDiagram-v2
 ## 12. Web-first
 
 - Entry point `app/webApp/src/webMain/kotlin/id/sekota/main.kt` memakai `ComposeViewport { App() }`.
-- Bundle produksi: app wasm ±3,45 MiB, skiko wasm ±8,25 MiB, JS ±521 KiB. Belum ada code splitting; dicatat sebagai risiko NFR-02.
+- Bundle produksi: app wasm ±3,86 MiB, skiko wasm ±8,25 MiB, JS ±527 KiB. Belum ada code splitting; dicatat sebagai risiko NFR-02.
 - Kontak memakai Ktor Client (`HttpContactGateway`) untuk `POST /api/contact`; `:server` memvalidasi ulang lalu mengirim lewat Jakarta Mail/SMTP. Web statis di localhost memakai API `:8090` (atau `:8080`); saat dilayani server Ktor, API same-origin.
 - Status "terkirim" hanya dipasang setelah respons 2xx; kegagalan/503 menampilkan error + email langsung, tanpa fallback `mailto:` palsu.
 
@@ -221,5 +226,5 @@ stateDiagram-v2
 | SEO terbatas (canvas) | Tidak terindeks penuh | Metadata dasar ada; SSR/static prerender Sprint 5 |
 | `LocalClipboardManager` deprecated | Peringatan build | Migrasi ke `LocalClipboard` |
 | Android hardware back belum terhubung | Back keluar aplikasi | Tambah BackHandler/expect back di Sprint 5 |
-| Animasi `Reveal` tidak menghormati reduced-motion | Aksesibilitas | Tambah `LocalMotionEnabled` per platform |
+| `Reveal` dan animasi lain harus tetap hormat reduced-motion | Aksesibilitas | Sudah di-snap oleh `LocalReducedMotion` (root `App.kt`); jaga pola ini saat menambah animasi baru |
 | Kebocoran state antar rute | Form terisi saat kembali | `remember(initialPreset)` membuat VM baru; tambah reset eksplisit bila perlu |
