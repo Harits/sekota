@@ -80,6 +80,25 @@ Tanpa `SEKOTA_SMTP_HOST`, endpoint mengembalikan `503 not_configured`; UI menamp
 
 Untuk verifikasi lokal tanpa SMTP sungguhan, jalankan SMTP sink (menulis `.eml`) di `:1025`, lalu set `SEKOTA_SMTP_HOST=127.0.0.1`, `SEKOTA_SMTP_PORT=1025`, `SEKOTA_SMTP_STARTTLS=false`. Contoh skrip ada di `build/verify/smtp_sink.py` selama sesi verifikasi; untuk CI gunakan MailHog/GreenMail.
 
+### Email development lewat Mailgun (opsional)
+
+1. Isi blok komentar Mailgun di `.env.development`: host `smtp.mailgun.org`
+   (atau `smtp.eu.mailgun.org` untuk akun EU), port `587` + STARTTLS,
+   `SEKOTA_SMTP_USER=postmaster@<domain-terverifikasi>`, dan password SMTP
+   dari dashboard Mailgun (**bukan** API key). Isi `SEKOTA_SMTP_HOST` agar
+   SMTP dipakai; `SEKOTA_MAIL_FROM` wajib di domain yang diverifikasi Mailgun.
+2. Nyalakan ulang stack agar env dibaca ulang:
+   `.\scripts\dev-web.ps1 -Stop`, lalu `.\scripts\dev-web.ps1`.
+3. Buka `http://127.0.0.1:8090/#/id/contact`, kirim pesan uji, dan pastikan UI
+   menampilkan sukses.
+4. Cek dashboard Mailgun -> **Logs** (pilih domain): event **Delivered**
+   membuktikan email keluar. Respons API `202 {"status":"sent"}` saja belum
+   bukti delivery.
+
+Tanpa kredensial, `SEKOTA_SMTP_HOST` kosong dan server jatuh ke FormSubmit.
+Port 465 (implicit TLS) belum didukung; tetap pakai 587 + STARTTLS. Domain
+pengirim juga harus punya record SPF/DKIM dari Mailgun.
+
 ### Deployment container (development/staging/production)
 
 Stack Docker/Podman Compose ada di root repo (`Dockerfile`, `compose*.yaml`, `Caddyfile`, `.env.*.example`). Satu image menyajikan build Wasm dan API pada origin yang sama. Panduan lengkap: [13-deployment.md](13-deployment.md).

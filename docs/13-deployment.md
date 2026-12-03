@@ -114,6 +114,38 @@ Podman: ganti `docker compose` dengan `podman compose`.
   `compose.development.yaml` setelah menjalankan
   `./gradlew :app:webApp:wasmJsBrowserDistribution`.
 
+### Mailgun (SMTP) untuk development
+
+Mailgun opsional; tanpa kredensial, stack tetap memakai FormSubmit. Isi blok
+SMTP di `.env.development` lalu restart stack:
+
+```dotenv
+SEKOTA_SMTP_HOST=smtp.mailgun.org          # akun EU: smtp.eu.mailgun.org
+SEKOTA_SMTP_PORT=587
+SEKOTA_SMTP_USER=postmaster@mg.example.com # user SMTP Mailgun
+SEKOTA_SMTP_PASSWORD=<password SMTP>       # dari dashboard Mailgun, BUKAN API key
+SEKOTA_SMTP_STARTTLS=true
+SEKOTA_MAIL_FROM=no-reply@mg.example.com   # wajib di domain yang diverifikasi Mailgun
+SEKOTA_MAIL_TO=info@sekota.id
+```
+
+- Pilih host sesuai region akun: `smtp.mailgun.org` (US) atau
+  `smtp.eu.mailgun.org` (EU). Kredensial region lain tidak akan diterima.
+- Pakai port **587 + STARTTLS**. Kode server belum mengaktifkan implicit TLS,
+  jadi port 465 tidak akan terhubung.
+- `SEKOTA_MAIL_FROM` harus memakai domain pengirim yang sudah diverifikasi di
+  Mailgun (contoh `mg.example.com` hanya placeholder); `SEKOTA_MAIL_TO` tetap
+  `info@sekota.id`.
+- Domain pengirim harus punya record **SPF dan DKIM** dari dashboard Mailgun
+  (Sending -> Domains -> DNS records). Tanpa itu email ditolak atau masuk Spam.
+- `SEKOTA_SMTP_HOST` yang terisi otomatis memilih SMTP; bila kosong, server
+  memakai FormSubmit (`SEKOTA_FORMSUBMIT_TO`).
+
+Verifikasi: kirim lewat form di `http://localhost:8090/#/id/contact`, lalu buka
+dashboard Mailgun -> **Logs** (pilih domain) dan pastikan event **Delivered**.
+Respons API `202 {"status":"sent"}` hanya berarti server menerima pesan, bukan
+bukti pengiriman; log Mailgun-lah yang membuktikan delivery.
+
 ### Windows/WSL: mengakses stack development
 
 Dengan Podman machine WSL, port yang dipublikasikan tidak dapat dijangkau dari
