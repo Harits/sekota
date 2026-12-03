@@ -146,6 +146,30 @@ dashboard Mailgun -> **Logs** (pilih domain) dan pastikan event **Delivered**.
 Respons API `202 {"status":"sent"}` hanya berarti server menerima pesan, bukan
 bukti pengiriman; log Mailgun-lah yang membuktikan delivery.
 
+### Resend (SMTP) untuk development
+
+Resend juga bisa dipakai lewat SMTP; tidak perlu SDK, MCP, atau mengubah kode
+server. Pakai hanya satu penyedia SMTP pada satu waktu.
+
+```dotenv
+SEKOTA_SMTP_HOST=smtp.resend.com
+SEKOTA_SMTP_PORT=587
+SEKOTA_SMTP_USER=resend
+SEKOTA_SMTP_PASSWORD=<API key re_...>      # berlaku sebagai password SMTP
+SEKOTA_SMTP_STARTTLS=true
+SEKOTA_MAIL_FROM=no-reply@mg.example.com   # wajib di domain yang diverifikasi Resend
+SEKOTA_MAIL_TO=info@sekota.id
+```
+
+- Verifikasi domain di Resend lebih dulu (Domains -> tambah DNS SPF/DKIM).
+  Buat API key dengan akses **sending-only**, bukan full access; jangan pernah
+  menempelkan key ke chat atau commit.
+- Port 587 + STARTTLS; port 465 belum didukung server ini.
+- Sebelum DNS siap, `onboarding@resend.dev` hanya mengirim ke alamat pemilik
+  akun Resend — berguna untuk uji, bukan untuk `info@sekota.id`.
+- Verifikasi: kirim dari form development, lalu cek Resend -> **Emails/Logs**
+  untuk status **Delivered**. `202` dari API hanya berarti diterima server.
+
 ### Windows/WSL: mengakses stack development
 
 Dengan Podman machine WSL, port yang dipublikasikan tidak dapat dijangkau dari

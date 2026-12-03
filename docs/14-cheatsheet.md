@@ -14,6 +14,7 @@ Satu halaman untuk hal-hal yang paling sering lupa. Detail lengkap ada di
 | **Setelah mengubah Dockerfile / dependency** | `.\scripts\dev-web.ps1 -Rebuild` |
 | **Selesai review** | `.\scripts\dev-web.ps1 -Stop` |
 | **Aktifkan email Mailgun (dev)** | isi blok SMTP Mailgun di `.env.development` (host region, port 587, password SMTP bukan API key), lalu `.\scripts\dev-web.ps1 -Stop` dan `.\scripts\dev-web.ps1`; cek dashboard Mailgun -> Logs |
+| **Aktifkan email Resend (dev)** | verifikasi domain di Resend, buat API key sending-only, isi blok Resend di `.env.development` (`smtp.resend.com:587`, user `resend`, API key sebagai password), restart stack, cek Resend -> Emails |
 | **Cek dev server hidup** | `curl http://127.0.0.1:8090/health` → harus `ok` |
 | **APK Android untuk dibagikan** | `.\gradlew.bat :app:androidApp:assembleDebug` |
 | **Test cepat** | `.\gradlew.bat :app:shared:jvmTest` |

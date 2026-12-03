@@ -99,6 +99,18 @@ Tanpa kredensial, `SEKOTA_SMTP_HOST` kosong dan server jatuh ke FormSubmit.
 Port 465 (implicit TLS) belum didukung; tetap pakai 587 + STARTTLS. Domain
 pengirim juga harus punya record SPF/DKIM dari Mailgun.
 
+### Email development lewat Resend (opsional, tanpa SDK)
+
+1. Verifikasi domain di Resend (Domains -> DNS SPF/DKIM), lalu buat API key
+   **sending-only**.
+2. Isi blok Resend di `.env.development`: `smtp.resend.com`, port `587`,
+   `SEKOTA_SMTP_USER=resend`, `SEKOTA_SMTP_PASSWORD=<API key>`,
+   `SEKOTA_MAIL_FROM` di domain terverifikasi.
+3. Restart stack (`.\scripts\dev-web.ps1 -Stop` lalu `.\scripts\dev-web.ps1`),
+   kirim dari form, dan cek Resend -> **Emails** untuk status **Delivered**.
+   Untuk uji cepat sebelum DNS siap, `onboarding@resend.dev` hanya mengirim ke
+   email pemilik akun. Jangan aktifkan Mailgun dan Resend bersamaan.
+
 ### Deployment container (development/staging/production)
 
 Stack Docker/Podman Compose ada di root repo (`Dockerfile`, `compose*.yaml`, `Caddyfile`, `.env.*.example`). Satu image menyajikan build Wasm dan API pada origin yang sama. Panduan lengkap: [13-deployment.md](13-deployment.md).
