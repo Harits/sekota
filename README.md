@@ -2,7 +2,7 @@
 
 Porting situs **Sekota Sinergi Indonesia** dari HTML statis ke aplikasi **Compose Multiplatform** yang berjalan di Web (Wasm/JS), Android, iOS, dan Desktop dari satu basis kode.
 
-Sumber desain: `C:\Users\eBdesk Teknologi\Downloads\sekota-landing-page (1)\sekota-landing-page` (HTML + CSS + JS, ID/EN).
+Sumber desain: `design-source/` (HTML + CSS + JS, ID/EN; salinan referensi, jangan di-deploy).
 
 ![Landing desktop](docs/screenshots/home-1440-top.png)
 

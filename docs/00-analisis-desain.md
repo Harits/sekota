@@ -1,6 +1,6 @@
 # 00 — Analisis Desain Sumber
 
-Sumber: `C:\Users\eBdesk Teknologi\Downloads\sekota-landing-page (1)\sekota-landing-page`
+Sumber: `design-source/` (salinan referensi, lihat `design-source/README-REFERENCE.md`)
 (situs statis HTML + CSS + JS, tanpa build step, dua bahasa: `*.html` dan `en/*.html`).
 
 ## 1. Inventaris halaman
