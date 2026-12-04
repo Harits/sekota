@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insights – Sekota Books</title>
+<link rel="alternate" hreflang="id" href="../buku.html"><link rel="alternate" hreflang="en" href="buku.html">
+<meta name="description" content="Sekota books by Putu Aan J.: The Forgetting Enterprise, Blind Spot Radar, Manifesto Ekuitas Lahan, and the Sekota Sustainability Series.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clean, profesional, hi-tech — company profile Sekota (Design System v2)
+   IDEA: data → keputusan → dampak; tiap section membawa satu pesan, muncul saat dibaca
+   PICTURE: kartu Sekota Intelligence Suite + kartu rekomendasi keputusan di hero
+   COLOUR and TYPE: gradasi Sekota #60BD65 → #02B6CF, ink #0D1F2D; Plus Jakarta Sans + IBM Plex Mono
+   LAYOUT: 1200px container, bands penuh, section gelap Platform sebagai jeda visual */
+:root{color-scheme:light;
+  --ink:#0D1F2D;--ink-2:#4B6474;--muted:#52707F;--brand-ink:#077C8E;
+  --bg:#fff;--subtle:#F6F9FB;--muted-bg:#EDF2F5;--line:#DFE6EB;--line-2:#EDF2F5;
+  --dark:#06131D;--dark-2:#0D1F2D;--on-dark-muted:#9FB3C1;
+  --g1:#60BD65;--g2:#02B6CF;--grad:linear-gradient(120deg,var(--g1),var(--g2));
+  --r:20px;--ease:cubic-bezier(.2,.7,.2,1);--max:1200px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.band{padding:112px 0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* overline */
+.ov{display:inline-flex;align-items:center;gap:10px;font:500 12px/16px "IBM Plex Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--brand-ink)}
+.dark .ov{color:var(--on-dark-muted)}
+.sh{display:grid;gap:16px;max-width:680px}
+.sh h2{font-size:clamp(30px,3.4vw,40px);line-height:1.2}
+.sh p{font-size:18px;line-height:30px;color:var(--ink-2);max-width:620px}
+
+/* buttons */
+.btn{--h:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h);padding:0 24px;border-radius:12px;font:600 15px/20px inherit;font-family:inherit;border:1px solid transparent;cursor:pointer;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background-color .3s}
+.btn .ico{width:18px;height:18px;transition:transform .3s var(--ease)}
+.btn:hover .ico{transform:translateX(3px)}
+.btn:active{transform:scale(.98)}
+.btn-p{color:#fff;background:var(--grad);background-size:160% 100%;background-position:0 0;box-shadow:0 8px 24px -8px rgba(2,182,207,.55);transition:background-position .5s var(--ease),transform .3s var(--ease),box-shadow .3s}
+.btn-p:hover{background-position:100% 0;transform:translateY(-1px);box-shadow:0 12px 28px -8px rgba(2,182,207,.6)}
+.btn-p::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn-p:hover::after{transform:translateX(120%)}
+.btn-s{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:0 1px 2px rgba(13,31,45,.06)}
+.btn-s:hover{border-color:#B9C6CE;transform:translateY(-1px)}
+.btn-sm{--h:44px;padding:0 20px}
+:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:8px}
+
+/* chip */
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--grad)}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+[data-reveal="left"]{transform:translateX(-32px)}
+[data-reveal="scale"]{transform:translateY(20px) scale(.96)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .4s,box-shadow .4s,backdrop-filter .4s}
+.nav .wrap{height:80px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav.solid{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line-2)}
+.nav .logo img{height:36px;width:auto}
+.links{display:flex;gap:36px}
+.links a{font-size:14px;font-weight:500;color:var(--ink-2);position:relative;padding:6px 0;transition:color .25s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transition:transform .35s var(--ease)}
+.links a:hover,.links a.on{color:var(--ink)}
+.links a.on::after,.links a:hover::after{transform:scaleX(1)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;align-items:center;justify-content:center}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .3s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.nav.open .burger span{background:transparent}
+.nav.open .burger span::before{transform:translateY(6px) rotate(45deg)}
+.nav.open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+
+.nav-r{display:flex;align-items:center;gap:12px}
+.lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.7)}
+.lang a{font-size:12px;font-weight:600;line-height:1;padding:8px 9px;border-radius:7px;color:var(--ink-2);transition:background-color .25s,color .25s}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:var(--muted-bg);color:var(--ink)}
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:172px 0 96px;min-height:820px}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.grid{position:absolute;inset:-64px;background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 55% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 55% 45%,#000 20%,transparent 75%);animation:gridpan 30s linear infinite}
+@keyframes gridpan{to{transform:translate(64px,64px)}}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;animation:drift 18s ease-in-out infinite alternate}
+.glow.a{width:520px;height:520px;background:var(--g2);right:6%;top:6%}
+.glow.b{width:380px;height:380px;background:var(--g1);right:-4%;top:46%;animation-duration:22s;opacity:.32}
+.glow.c{width:420px;height:420px;background:var(--g1);left:-14%;top:-24%;opacity:.18;animation-duration:26s}
+@keyframes drift{to{transform:translate(-40px,30px) scale(1.08)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero-text{display:grid;gap:28px;justify-items:start}
+.hero h1{font-size:clamp(36px,4.1vw,56px);line-height:1.14;letter-spacing:-.035em}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.hero.go h1 .l>span{transform:none}
+.hero h1 .l:nth-child(2)>span{transition-delay:.12s}
+.hero h1 .grad-text{background-size:200% 100%;animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{50%{background-position:100% 0}}
+.hero .lead{font-size:18px;line-height:30px;color:var(--ink-2);max-width:540px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.proof{display:flex;gap:32px;align-items:center;padding-top:12px}
+.proof b{display:block;font-size:24px;line-height:32px;font-weight:600}
+.proof small{font:400 13px/18px "IBM Plex Mono",monospace;color:var(--muted)}
+.proof i{width:1px;height:40px;background:var(--line)}
+.stage>*{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.hero.go .stage>*{opacity:1;transform:none}
+.hero.go .stage>*:nth-child(1){transition-delay:.05s}.hero.go .stage>*:nth-child(3){transition-delay:.35s}.hero.go .stage>*:nth-child(4){transition-delay:.5s}.hero.go .stage>*:nth-child(5){transition-delay:.65s}
+
+/* hero visual */
+.vis{position:relative}
+.suite{position:relative;margin:0 0 0 auto;width:min(472px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 24px 48px -16px rgba(13,31,45,.18);opacity:0;transform:translateY(40px) rotate(1.5deg);transition:opacity 1s var(--ease) .3s,transform 1.2s var(--ease) .3s}
+.hero.go .suite{opacity:1;transform:none}
+.suite-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.suite-h h3{font-size:17px;line-height:22px}
+.suite-h p{font-size:13px;color:var(--ink-2)}
+.count{font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--subtle);white-space:nowrap}
+.prow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--subtle);border:1px solid transparent;margin-top:8px;transition:background-color .5s,border-color .5s,transform .5s var(--ease),box-shadow .5s;opacity:0;transform:translateX(24px)}
+.hero.go .prow{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease),background-color .5s,border-color .5s,box-shadow .5s}
+.hero.go .prow:nth-child(2){transition-delay:.55s}.hero.go .prow:nth-child(3){transition-delay:.65s}.hero.go .prow:nth-child(4){transition-delay:.75s}.hero.go .prow:nth-child(5){transition-delay:.85s}
+.prow.on{background:#fff;border-color:rgba(2,182,207,.35);box-shadow:0 8px 20px -10px rgba(2,182,207,.45);transform:translateX(-6px)!important}
+.prow img{height:22px;width:auto}
+.suite,.suite *{cursor:default}
+.prow .txt{display:contents}.prow img{grid-row:1/3;align-self:center}.prow .txt b{grid-column:2;grid-row:1;align-self:center}.prow .tag{grid-column:3;grid-row:1;align-self:start;justify-self:end}.prow .txt small{grid-column:2/4;grid-row:2;margin-top:0}
+.prow .txt b{display:block}
+.prow b{font-size:13.5px;line-height:18px;font-weight:600}
+.prow small{display:block;font-size:12px;line-height:16px;color:var(--ink-2);margin-top:4px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--muted-bg);color:var(--ink-2);white-space:nowrap}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+.tag.g{background:#E7F5E8;color:#2E7D32}.tag.c{background:#E6F8FB;color:var(--brand-ink)}
+.decision{position:absolute;left:0;top:300px;width:310px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 24px 48px -16px rgba(13,31,45,.22);display:grid;gap:12px;opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease) .9s,transform 1.1s var(--ease) .9s;animation:float 7s ease-in-out 2.2s infinite}
+.hero.go .decision{opacity:1;transform:none}
+@keyframes float{50%{translate:0 -10px}}
+.d-h{display:flex;gap:10px;align-items:center}
+.zap{width:32px;height:32px;border-radius:10px;background:var(--grad);display:grid;place-items:center;color:#fff}
+.zap .ico{width:16px;height:16px}
+.d-h b{display:block;font-size:17px;line-height:24px}
+.d-h small{font:400 12px/16px "IBM Plex Mono",monospace;color:var(--muted)}
+.ck{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--subtle);font-size:14px;font-weight:500;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.ck .ico{width:16px;height:16px;color:#43A34A;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .6s var(--ease) .15s}
+.ck.in{opacity:1;transform:none}.ck.in .ico{stroke-dashoffset:0}
+.pill{position:absolute;right:24px;bottom:0;display:flex;align-items:center;gap:6px;padding:10px 16px 10px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 32px -12px rgba(13,31,45,.18);font-size:14px;font-weight:500;opacity:0;transform:scale(.9);transition:opacity .8s var(--ease) 1.3s,transform .8s var(--ease) 1.3s;animation:float 6s ease-in-out 3s infinite reverse}
+.hero.go .pill{opacity:1;transform:none}
+.pill .mk{width:24px;height:24px;border-radius:7px;overflow:hidden;flex:none}
+.pill .mk img{height:24px;width:auto;max-width:none}
+
+/* MARQUEE */
+.marquee{position:relative;background:var(--subtle);border-block:1px solid var(--line-2);height:84px;overflow:hidden;display:flex;align-items:center}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:200px;z-index:2;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--subtle),transparent)}
+.marquee::after{right:0;background:linear-gradient(-90deg,var(--subtle),transparent)}
+.track{display:flex;width:max-content;animation:marq 42s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.sector{flex:none;display:flex;align-items:center;gap:12px;padding-right:56px;font-size:17px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.sector svg{width:22px;height:22px;fill:url(#gb)}
+
+/* TENTANG */
+.two{display:grid;grid-template-columns:minmax(0,520px) minmax(0,600px);gap:80px;align-items:center;justify-content:space-between}
+.about{display:grid;gap:24px}
+.about .lead{font-size:18px;line-height:30px;color:var(--ink-2)}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.reasons{display:grid;gap:16px}
+.reason{display:flex;gap:20px;align-items:center;padding:24px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:border-color .4s,transform .4s var(--ease)}
+.reason:hover{border-color:rgba(2,182,207,.45);transform:translateX(6px)}
+.tile{width:48px;height:48px;flex:none;border-radius:12px;display:grid;place-items:center;color:#0298AD;background:linear-gradient(120deg,rgba(96,189,101,.12),rgba(2,182,207,.12));border:1px solid var(--line-2);transition:transform .5s var(--ease)}
+.reason:hover .tile,.svc:hover .tile,.step:hover .tile{transform:rotate(-8deg) scale(1.06)}
+.reason b{display:block;font-size:17px;line-height:24px}
+.reason p{font-size:14px;line-height:22px;color:var(--ink-2)}
+
+/* LAYANAN */
+.subtle{background:var(--subtle)}
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px}
+.svc{position:relative;display:flex;flex-direction:column;gap:20px;padding:28px 24px;border-radius:var(--r);background:#fff;border:1px solid var(--line);transition:transform .45s var(--ease),border-color .45s}
+.svc::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .45s}
+.svc:hover{transform:translateY(-6px)}
+.svc:hover::before{opacity:1}
+.svc .top{display:flex;justify-content:space-between;align-items:flex-start}
+.num{font:400 13px/18px "IBM Plex Mono",monospace;color:var(--muted)}
+.svc h3{font-size:20px;line-height:28px}
+.svc .d{font-size:14px;line-height:22px;color:var(--ink-2);margin-top:8px}
+.svc hr{border:0;border-top:1px solid var(--line-2);margin:0}
+.pts{display:grid;gap:10px;flex:1;align-content:start}
+.pts li{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:500;list-style:none}
+.pts ul{margin:0;padding:0;display:grid;gap:10px}
+.pts .ico{width:16px;height:16px;color:#43A34A}
+.plat{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--subtle);font:400 13px/18px "IBM Plex Mono",monospace;color:var(--muted)}
+.plat img{height:19px;width:auto}
+.extra{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:40px;font-size:14px;font-weight:500;color:var(--ink-2)}
+
+/* CARA KERJA */
+.steps-w{margin-top:56px}
+.prog{position:relative;height:40px}
+.prog .bar,.prog .fill{position:absolute;left:0;right:0;top:19px;height:2px;border-radius:2px;background:var(--line)}
+.prog .fill{background:var(--grad);transform-origin:left;transform:scaleX(var(--p,0))}
+.prog .dot{position:absolute;top:13px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--line);transition:border-color .4s,box-shadow .4s,transform .4s var(--ease)}
+.prog .dot.on{border-color:var(--g2);box-shadow:0 0 0 6px rgba(2,182,207,.15);transform:scale(1.1)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:16px}
+.step{display:grid;gap:16px;align-content:start;padding:24px;border-radius:var(--r);border:1px solid var(--line);background:#fff;transition:border-color .4s,transform .4s var(--ease)}
+.step:hover{border-color:rgba(2,182,207,.45);transform:translateY(-4px)}
+.step .top{display:flex;justify-content:space-between;align-items:center}
+.step .tile{width:44px;height:44px}
+.step .n{font-size:40px;line-height:48px;font-weight:600;letter-spacing:-.03em}
+.step h3{font-size:20px;line-height:28px}
+.step p{font-size:14px;line-height:22px;color:var(--ink-2)}
+.coop{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:56px;padding:20px 24px;border-radius:16px;background:linear-gradient(120deg,rgba(96,189,101,.12),rgba(2,182,207,.12));border:1px solid var(--line-2)}
+.coop b{font-size:17px;margin-right:8px}
+
+/* PLATFORM */
+.dark{position:relative;overflow:hidden;color:#fff;background:linear-gradient(140deg,#06131D 30%,#0F2A3B)}
+.dark .glow{opacity:.2;filter:blur(120px)}
+.dark .glow.a{left:-10%;top:-20%;right:auto;background:var(--g1);width:640px;height:640px}
+.dark .glow.b{right:-10%;top:auto;bottom:-20%;background:var(--g2);width:720px;height:720px}
+.dark .sh p{color:var(--on-dark-muted)}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.tech{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font:400 13px/18px "IBM Plex Mono",monospace;color:var(--on-dark-muted)}
+.tech .ico{width:16px;height:16px}
+.ptiles{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px}
+.pt{display:grid;gap:24px;padding:28px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:border-color .5s,background-color .5s;perspective:1000px}
+.pt:hover{border-color:rgba(2,182,207,.45);background:rgba(255,255,255,.07)}
+.pt .top{display:flex;justify-content:space-between;align-items:center}
+.pt .top img{height:32px;width:auto}
+.pt .more{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500}
+.pt .more .ico{width:16px;height:16px;transition:transform .3s var(--ease)}
+.pt:hover .more .ico{transform:translate(2px,-2px)}
+.pt p{font-size:18px;line-height:30px;color:var(--on-dark-muted)}
+.shot{display:block;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.shot img{width:100%;height:auto;aspect-ratio:1064/592;transition:transform 1.2s var(--ease)}
+.pt:hover .shot img{transform:scale(1.03)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);transform:translateX(-100%);transition:transform 1.1s var(--ease);pointer-events:none}
+.pt:hover .shot::after{transform:translateX(100%)}
+
+/* WAWASAN */
+.shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin-top:56px}
+.book{display:grid;gap:16px;align-content:start;perspective:900px}
+.cover{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:180/248;background:#e9eef1;box-shadow:0 2px 4px rgba(13,31,45,.08);transform-style:preserve-3d;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent);z-index:1}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-110%);transition:transform 1s var(--ease)}
+.book:hover .cover{box-shadow:0 24px 40px -16px rgba(13,31,45,.4)}
+.book:hover .cover::after{transform:translateX(110%)}
+.book h4{font-size:17px;line-height:24px}
+.book .tg{font:400 13px/18px "IBM Plex Mono",monospace;color:var(--brand-ink);margin-top:6px}
+.book p{font-size:14px;line-height:22px;color:var(--ink-2);margin-top:6px}
+.book{color:inherit;text-decoration:none}.book .more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:600;color:var(--brand-ink)}.book .more .ico{width:15px;height:15px;transition:transform .3s var(--ease)}.book:hover .more .ico{transform:translateX(3px)}.book:focus-visible{outline:2px solid var(--g2);outline-offset:6px;border-radius:12px}
+
+/* CTA */
+.ctab{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:48px;padding:64px;border-radius:28px;color:#fff;background:linear-gradient(120deg,var(--g1),var(--g2),#2FBA9A,var(--g1));background-size:300% 300%;animation:flow 14s ease infinite;box-shadow:0 8px 24px -6px rgba(2,182,207,.45)}
+@keyframes flow{50%{background-position:100% 50%}}
+.ctab h2{font-size:clamp(28px,3.4vw,40px);line-height:1.2;max-width:640px}
+.ctab p{font-size:18px;line-height:30px;opacity:.92;max-width:620px;margin-top:16px}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.22);pointer-events:none;animation:pulse 6s ease-in-out infinite}
+.ring.r1{width:520px;height:520px;right:-140px;top:-180px}.ring.r2{width:360px;height:360px;right:-60px;top:-100px;animation-delay:.6s}.ring.r3{width:200px;height:200px;right:20px;top:-20px;animation-delay:1.2s}
+@keyframes pulse{50%{transform:scale(1.06);opacity:.5}}
+.ctab .btn{position:relative;flex:none;min-width:220px}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:minmax(0,400px) minmax(0,720px);gap:80px;justify-content:space-between;align-items:start}
+.mailbox{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);margin-top:24px}
+.mailbox .ico{color:#0298AD;width:20px;height:20px}
+.mailbox small{display:block;font-size:14px;color:var(--ink-2)}
+.mailbox b{font-size:17px}
+.acc{display:grid;gap:12px}
+.qa{border-radius:16px;border:1px solid var(--line);background:#fff;transition:border-color .35s}
+.qa.open{border-color:var(--g2)}
+.qa button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:20px 24px;cursor:pointer;font-size:17px;line-height:24px;font-weight:600;border-radius:16px}
+.qa button:focus-visible{outline:2px solid var(--g2);outline-offset:-2px}
+.tg-i{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--muted-bg);transition:background .35s,color .35s,transform .45s var(--ease)}
+.tg-i .ico{width:16px;height:16px}
+.qa.open .tg-i{background:var(--grad);color:#fff;transform:rotate(45deg)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.qa.open .ans{grid-template-rows:1fr}
+.ans>div{overflow:hidden}
+.ans p{padding:0 24px 22px;color:var(--ink-2);opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s var(--ease)}
+.qa.open .ans p{opacity:1;transform:none;transition-delay:.12s}
+
+/* FOOTER */
+footer{background:var(--dark);color:#fff;padding:80px 0 40px}
+.legal-l a{color:inherit;transition:color .2s}.legal-l a:hover{color:#fff}
+.fr{display:grid;grid-template-columns:minmax(0,360px) repeat(3,auto);gap:48px;justify-content:space-between}
+.fr img{height:36px;width:auto;margin-bottom:20px}
+.fr p,.fr a,.fr li span{font-size:14px;line-height:22px;color:var(--on-dark-muted)}
+.fr h5{margin:0 0 14px;font:500 12px/16px "IBM Plex Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:#fff}
+.fr ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.fr a{transition:color .25s}.fr a:hover{color:#fff}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);font:400 13px/18px "IBM Plex Mono",monospace;color:var(--on-dark-muted)}
+
+/* responsive */
+@media(max-width:1100px){
+  .hero .wrap{grid-template-columns:1fr}.vis{max-width:600px;width:100%;margin:0 auto}
+  .cards4,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .two,.faq{grid-template-columns:1fr;gap:48px}
+  .prog{display:none}
+}
+@media(max-width:860px){
+  .links,.nav .btn-p{display:none}.burger{display:inline-flex}
+  .nav.open{background:#fff;box-shadow:0 1px 0 var(--line-2)}
+  .nav.open .links{display:grid;position:absolute;top:80px;left:0;right:0;background:#fff;padding:8px 24px 24px;gap:4px;box-shadow:0 16px 24px -16px rgba(13,31,45,.2)}
+  .nav.open .links a{padding:12px 0;font-size:16px}
+  .ptiles{grid-template-columns:1fr}
+  .ctab{flex-direction:column;align-items:flex-start;padding:40px 28px}
+  .fr{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .band{padding:72px 0}.hero{padding:120px 0 64px}
+  .cards4,.steps{grid-template-columns:1fr}
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .vis{height:auto;display:grid;gap:16px;padding-bottom:0}
+  .suite,.decision,.pill{position:relative;inset:auto;width:100%;margin:0;animation:none}
+  .pill{justify-self:start}
+  .prow{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.prow img{grid-row:1;grid-column:1;align-self:center}.prow .tag{grid-row:1;grid-column:2;align-self:center}.prow .txt b{grid-column:1/-1;grid-row:2}.prow .txt small{grid-column:1/-1;grid-row:3}
+  .proof{gap:20px}
+  .sector{font-size:15px}
+  .fr{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-reveal],.stage>*,.suite,.decision,.pill,.prow,.ck,.hero h1 .l>span{opacity:1!important;transform:none!important}
+  .ck .ico{stroke-dashoffset:0}
+}
+html:not(.js) [data-reveal],html:not(.js) .stage>*,html:not(.js) .suite,html:not(.js) .prow,html:not(.js) .hero h1 .l>span{opacity:1!important;transform:none!important}
+
+/* product page */
+.phero{position:relative;overflow:hidden;padding:150px 0 96px}
+.phero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2)}
+.crumb a{display:inline-flex;align-items:center;gap:6px;font-weight:500;transition:color .25s}.crumb a:hover{color:var(--ink)}
+.crumb .ico{width:16px;height:16px}
+.ptxt{display:grid;gap:24px;justify-items:start}
+.ptxt .plogo{height:40px;width:auto}
+.ptxt h1{font-size:clamp(32px,3.6vw,46px);line-height:1.15;letter-spacing:-.03em}
+.ptxt .lead{font-size:18px;line-height:30px;color:var(--ink-2);max-width:560px}
+.svc-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--brand-ink);background:linear-gradient(120deg,rgba(96,189,101,.12),rgba(2,182,207,.12))}
+.frame{position:relative;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -24px rgba(13,31,45,.28);overflow:hidden}
+.frame .bar{display:flex;gap:6px;align-items:center;height:34px;padding:0 14px;border-bottom:1px solid var(--line-2);background:var(--subtle)}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:#D5DDE3}
+.frame .bar span{margin-left:10px;font:400 12px/1 "IBM Plex Mono",monospace;color:var(--muted)}
+.frame img{width:100%;height:auto;display:block}
+.frame.crop img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+.pvis{opacity:0;transform:translateY(30px) rotate(1deg);transition:opacity 1s var(--ease) .25s,transform 1.2s var(--ease) .25s}
+.phero.go .pvis{opacity:1;transform:none}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+.why article{padding:28px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.why b{display:block;font-size:17px;line-height:24px;margin-bottom:8px}
+.why p{font-size:14px;line-height:22px;color:var(--ink-2)}
+.why .n{display:block;font:500 13px/18px "IBM Plex Mono",monospace;color:var(--brand-ink);margin-bottom:16px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+.feat{display:grid;gap:14px;align-content:start;padding:28px;border-radius:var(--r);background:#fff;border:1px solid var(--line);transition:border-color .4s,transform .4s var(--ease)}
+.feat:hover{border-color:rgba(2,182,207,.45);transform:translateY(-4px)}
+.feat:hover .tile{transform:rotate(-8deg) scale(1.06)}
+.feat h3{font-size:18px;line-height:26px}
+.feat p{font-size:14px;line-height:22px;color:var(--ink-2)}
+.gal{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;margin-top:56px;align-items:start}
+.tabs{display:grid;gap:8px}
+.tab{all:unset;box-sizing:border-box;display:grid;gap:4px;padding:18px 20px;border-radius:14px;border:1px solid transparent;cursor:pointer;transition:background-color .3s,border-color .3s}
+.tab b{font-size:16px}.tab span{font-size:14px;line-height:22px;color:var(--ink-2)}
+.tab:hover{background:#fff}
+.tab.on{background:#fff;border-color:rgba(2,182,207,.45);box-shadow:0 8px 20px -12px rgba(2,182,207,.4)}
+.tab:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+.stage-g{position:relative}
+.gi{display:none}.gi.on{display:block;animation:gin .6s var(--ease)}
+@keyframes gin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html:not(.js) .gi{display:block;margin-bottom:24px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px;counter-reset:s}
+.flow article{position:relative;display:grid;gap:12px;align-content:start;padding:24px;border-radius:var(--r);border:1px solid var(--line);background:#fff}
+.flow article::after{content:"";position:absolute;top:47px;right:-25px;width:26px;height:2px;background:var(--grad)}
+.flow article:last-child::after{display:none}
+.flow h3{font-size:18px}.flow p{font-size:14px;line-height:22px;color:var(--ink-2)}
+.flow .num{font:500 13px/18px "IBM Plex Mono",monospace;color:var(--brand-ink)}
+.aud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:56px}
+.aud .box{padding:32px;border-radius:var(--r);background:#fff;border:1px solid var(--line);display:grid;gap:16px;align-content:start}
+.aud h3{font-size:20px}
+.aud .chips{display:flex;flex-wrap:wrap;gap:8px}
+.aud .box p{color:var(--ink-2);font-size:15px;line-height:24px}
+.aud a.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--brand-ink)}
+.aud a.lnk .ico{width:16px;height:16px;transition:transform .3s var(--ease)}.aud a.lnk:hover .ico{transform:translateX(3px)}
+.others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.oc{display:grid;gap:14px;padding:24px;border-radius:var(--r);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:border-color .4s,transform .4s var(--ease)}
+.oc:hover{border-color:rgba(2,182,207,.5);transform:translateY(-4px)}
+.oc img{height:28px;width:auto}
+.oc p{font-size:14px;line-height:22px;color:var(--on-dark-muted)}
+.oc span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500}
+.oc .ico{width:16px;height:16px}
+@media(max-width:1100px){.phero .wrap,.gal{grid-template-columns:1fr}.feats,.why,.others{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow article::after{display:none}.tabs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media(max-width:700px){.feats,.why,.others,.flow,.aud{grid-template-columns:1fr}.phero{padding:112px 0 64px}}
+@media(prefers-reduced-motion:reduce){.pvis{opacity:1!important;transform:none!important}}
+html:not(.js) .pvis{opacity:1!important;transform:none!important}
+
+.bhero{position:relative;overflow:hidden;padding:150px 0 88px}
+.bhero .wrap{position:relative}
+.bhero h1{font-size:clamp(34px,4.2vw,52px);line-height:1.12;letter-spacing:-.03em;margin-top:16px;max-width:760px}
+.bhero .lead{font-size:18px;line-height:30px;color:var(--ink-2);max-width:640px;margin-top:20px}
+.bidx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:56px}
+.bidx a{display:grid;gap:12px;align-content:start;color:inherit}
+.bidx .cv{border-radius:8px;overflow:hidden;aspect-ratio:180/248;box-shadow:0 2px 4px rgba(13,31,45,.08);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.bidx .cv img{width:100%;height:100%;object-fit:cover}
+.bidx a:hover .cv{transform:translateY(-4px);box-shadow:0 20px 34px -16px rgba(13,31,45,.4)}
+.bidx b{font-size:15px;line-height:21px}
+.bk{scroll-margin-top:-24px}#sustainability-series{scroll-margin-top:0}
+.bk .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:72px;align-items:start}
+.bk .cvr{position:sticky;top:112px;display:grid;gap:20px}
+.bk .cvr .cv{border-radius:12px;overflow:hidden;aspect-ratio:180/248;box-shadow:0 30px 50px -26px rgba(13,31,45,.45);position:relative}
+.bk .cvr .cv::before{content:"";position:absolute;inset:0 auto 0 0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent)}
+.bk .cvr .cv img{width:100%;height:100%;object-fit:cover}
+.bk .cvr .by{font-size:13px;line-height:20px;color:var(--muted)}
+.bk .txt{display:grid;gap:24px;max-width:720px}
+.bk .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bk .meta .ser{font:500 12px/16px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-ink)}
+.bk h2{font-size:clamp(30px,3.4vw,42px);line-height:1.15;letter-spacing:-.02em}
+.bk .sub{font-size:19px;line-height:28px;color:var(--ink-2);margin-top:-12px}
+.bk blockquote{margin:0;padding:20px 24px;border-left:3px solid var(--g2);background:linear-gradient(90deg,rgba(2,182,207,.07),transparent);border-radius:0 14px 14px 0;font-size:20px;line-height:31px;font-weight:600;letter-spacing:-.01em}
+.bk .blurb{display:grid;gap:14px}
+.bk .blurb p{font-size:17px;line-height:29px;color:var(--ink-2)}
+.bk .blurb p:first-child{color:var(--ink);font-weight:600}
+.bk .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;margin-top:8px}
+.bk .box{padding:26px;border-radius:var(--r);background:#fff;border:1px solid var(--line);display:grid;gap:14px;align-content:start}
+.band.subtle .bk .box,.bk.subtle .box{background:#fff}
+.bk .box h3{font:500 12px/16px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-ink)}
+.bk .box ul{margin:0;padding:0;display:grid;gap:10px;list-style:none}
+.bk .rd li{display:flex;gap:10px;font-size:15px;line-height:22px}
+.bk .rd li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--grad)}
+.bk .ct li{display:grid;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
+.bk .ct li:last-child{border-bottom:0;padding-bottom:0}
+.bk .ct b{font-size:15px;line-height:22px}.bk .ct span{font-size:14px;line-height:21px;color:var(--ink-2)}
+.bk .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.bk .acts small{font-size:14px;color:var(--muted)}
+.series{position:relative;overflow:hidden}
+.series .wrap{position:relative;display:grid;gap:40px}
+.series .sh p em{font-style:italic}
+.sflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sflow a{display:grid;gap:8px;padding:24px;border-radius:var(--r);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;transition:background-color .3s,transform .3s var(--ease)}
+.sflow a:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.sflow .n{font:500 12px/16px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#7FE3D2}
+.sflow b{font-size:19px;line-height:26px}.sflow span{font-size:14px;line-height:21px;opacity:.75}
+.series blockquote{margin:0;font-size:clamp(22px,2.4vw,28px);line-height:1.35;font-weight:600;max-width:760px}
+@media(max-width:1000px){.bidx{grid-template-columns:repeat(3,minmax(0,1fr))}.bk .wrap{grid-template-columns:1fr;gap:36px}.bk .cvr{position:static;grid-template-columns:150px 1fr;align-items:end}.bk .cols{grid-template-columns:1fr}.sflow{grid-template-columns:1fr}}
+@media(max-width:600px){.bhero{padding:112px 0 64px}.bidx{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.bk .cvr{grid-template-columns:120px 1fr}.bk blockquote{font-size:18px;line-height:28px}}
+</style>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!document.documentElement.dataset.ready)document.documentElement.classList.remove('js')},2500)</script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Sekota – back to top"><img src="../assets/sekota-light.webp" alt="Sekota Sinergi Indonesia" width="114" height="36"></a>
+    <nav class="links" id="links" aria-label="Main navigation">
+      <a href="index.html#tentang">About</a><a href="index.html#layanan">Services</a><a href="index.html#cara-kerja">How We Work</a><a href="index.html#platform">Platform</a><a href="index.html#wawasan">Insights</a><a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-r"><div class="lang" role="group" aria-label="Language"><a href="../buku.html" hreflang="id" lang="id">ID</a><a href="buku.html" hreflang="en" lang="en" aria-current="true">EN</a></div><a class="btn btn-p btn-sm" href="kontak.html">Contact Us</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button></div>
+  </div>
+</header><main id="top">
+<section class="bhero" id="hero">
+  <div class="hero-bg"><div class="grid"></div><div class="glow a"></div><div class="glow b"></div></div>
+  <div class="wrap">
+    <div data-reveal><span class="ov">Insights</span><h1>Our way of thinking, <span class="grad-text">in print.</span></h1><p class="lead">Thought leadership books written by Putu Aan J. and published by PT Sekota Sinergi Indonesia, on decisions, compliance, land, and sustainability. All books are written in Indonesian.</p></div>
+    <nav class="bidx" aria-label="Insights"><a href="#forgetting-enterprise" data-reveal style="--i:0"><div class="cv"><img src="../assets/cover1.webp" alt="Cover of The Forgetting Enterprise"></div><b>The Forgetting Enterprise</b></a><a href="#blind-spot-radar" data-reveal style="--i:1"><div class="cv"><img src="../assets/cover2.webp" alt="Cover of Blind Spot Radar"></div><b>Blind Spot Radar</b></a><a href="#manifesto-ekuitas-lahan" data-reveal style="--i:2"><div class="cv"><img src="../assets/cover3.webp" alt="Cover of Manifesto Ekuitas Lahan"></div><b>Manifesto Ekuitas Lahan</b></a><a href="#impact-driven-csr" data-reveal style="--i:3"><div class="cv"><img src="../assets/cover4.webp" alt="Cover of Impact-Driven CSR"></div><b>Impact-Driven CSR</b></a><a href="#accountable-esg" data-reveal style="--i:4"><div class="cv"><img src="../assets/cover5.webp" alt="Cover of Accountable ESG"></div><b>Accountable ESG</b></a><a href="#sustainability-leadership" data-reveal style="--i:5"><div class="cv"><img src="../assets/cover6.webp" alt="Cover of Sustainability Leadership"></div><b>Sustainability Leadership</b></a></nav>
+  </div>
+</section>
+<section class="band bk" id="forgetting-enterprise"><div class="wrap">
+  <div class="cvr" data-reveal><div class="cv"><img src="../assets/cover1.webp" alt="Cover of The Forgetting Enterprise" loading="lazy"></div><p class="by">Putu Aan J. · PT Sekota Sinergi Indonesia</p></div>
+  <div class="txt">
+    
+    <h2 data-reveal>The Forgetting Enterprise</h2>
+    <p class="sub" data-reveal>Why Rules and Training Don&#x27;t Stick, and How to Control It</p>
+    <blockquote data-reveal>Training sparks understanding. Systems keep that spark from going out.</blockquote>
+    <div class="blurb" data-reveal><p>How many rules in your organization live only in the SOP document?</p><p>We often assume that people who <em>know</em> will <em>do</em>. In reality, there is a gap between the two, filled with target pressure, fatigue, and old habits. The result is a cycle every HSSE, quality, and compliance manager knows well: <em>train, forget, retrain</em>, until an incident proves the point.</p><p><em>The Forgetting Enterprise</em> doesn't tell you to stop training. It treats training as the first step, then shows how to redesign the work environment through visual controls, physical barriers, procedural locks, feedback, and accountability.</p><p>Nor does it hand you a single score. It gives you a <em>map</em>: a way to pinpoint exactly which control layer is missing in your most critical processes.</p><p>Written for the people who drive change on the ground, and designed to be passed on to leadership.</p></div>
+    <div class="cols" data-reveal><div class="box rd"><h3>Who it's for</h3><ul><li>HSSE, quality, and compliance managers</li><li>Training, security, and operations</li><li>The board, as decision makers</li></ul></div><div class="box ct"><h3>Inside the book</h3><ul><li><b>Five control layers</b><span>Brought together as a diagnostic tool.</span></li><li><b>Control Fragility Map</b><span>Pinpoints the missing layer in critical processes.</span></li><li><b>Anti-bypass design principles</b><span>Control budgets, one-in-one-out, retirement reviews, and tiered controls.</span></li><li><b>For leadership</b><span>Every chapter closes with C-Suite Key Takeaways, plus an Executive Summary.</span></li></ul></div></div>
+    <div class="acts" data-reveal><a class="btn btn-p" href="kontak.html#buku-forgetting-enterprise">Discuss These Ideas With Us <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><small>Explore what they mean for your organization with the Sekota team.</small></div>
+  </div>
+</div></section>
+<section class="band bk subtle" id="blind-spot-radar"><div class="wrap">
+  <div class="cvr" data-reveal><div class="cv"><img src="../assets/cover2.webp" alt="Cover of Blind Spot Radar" loading="lazy"></div><p class="by">Putu Aan J. · PT Sekota Sinergi Indonesia</p></div>
+  <div class="txt">
+    
+    <h2 data-reveal>Blind Spot Radar</h2>
+    <p class="sub" data-reveal>Why Smart Leaders Miss Big Signals</p>
+    <blockquote data-reveal>The most dangerous blind spot isn&#x27;t the one you can&#x27;t see, but the one you can see and choose not to.</blockquote>
+    <div class="blurb" data-reveal><p>Ever walked out of a unanimous meeting, only to ask a few months later: <em>why did no one see that coming?</em></p><p>Every organization pays a <em>Blind Spot Tax</em>: the cost of assumptions never tested and signals that never reach the decision-makers' table. In Indonesia, this tax is often magnified by something rarely discussed: <em>ewuh pakewuh</em>, the reluctance that holds back dissenting voices before they can be heard.</p><p><em>Blind Spot Radar</em> goes beyond a list of cognitive biases. It covers what needs to be built: how to design decisions, make room for dissent, test systems in crises and in the boardroom, and lead alongside AI without losing human judgment.</p><p>Its thesis challenges a common assumption: better leaders aren't the ones who know the most, but the ones most aware of the limits of their knowledge, and who build systems to close those limits.</p></div>
+    <div class="cols" data-reveal><div class="box rd"><h3>Who it's for</h3><ul><li>Directors and commissioners</li><li>Middle managers who see problems but struggle to raise them</li></ul></div><div class="box ct"><h3>Inside the book</h3><ul><li><b>Part I · Understanding Blind Spots</b><span>The limits of expertise, intuition, and group bias.</span></li><li><b>Part II · Building the System</b><span>Radar Mindset, constructive uncertainty, and decision architecture.</span></li><li><b>Part III · Testing the System Under Extreme Conditions</b><span>Crises, the boardroom, project teams, and the digital era.</span></li><li><b>Part IV · Building the Future</b><span>The Augmented Decision Maker, adaptive organizations, and the Radar Leader.</span></li></ul></div></div>
+    <div class="acts" data-reveal><a class="btn btn-p" href="kontak.html#buku-blind-spot-radar">Discuss These Ideas With Us <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><small>Explore what they mean for your organization with the Sekota team.</small></div>
+  </div>
+</div></section>
+<section class="band bk" id="manifesto-ekuitas-lahan"><div class="wrap">
+  <div class="cvr" data-reveal><div class="cv"><img src="../assets/cover3.webp" alt="Cover of Manifesto Ekuitas Lahan" loading="lazy"></div><p class="by">Putu Aan J. · PT Sekota Sinergi Indonesia</p></div>
+  <div class="txt">
+    
+    <h2 data-reveal>Manifesto Ekuitas Lahan</h2>
+    <p class="sub" data-reveal>A manifesto in three parts (Land Equity Manifesto)</p>
+    <blockquote data-reveal>Land is not an object to be managed. It is an ecosystem to be negotiated.</blockquote>
+    <div class="blurb" data-reveal><p>Three maps. One plot of land. Three versions of the truth.</p><p>A head of a regional agency looks at a cadastral map, a corporate concession map, and a community participatory map that contradict one another. For the first time, he asks not <em>how to settle this dispute</em>, but <em>why disputes keep being produced</em>.</p><p><em>Manifesto Ekuitas Lahan</em> starts from that question. The biggest costs of idle land are the ones rarely counted: investment that never arrives, credit that can't be accessed, and conflict passed down to the next generation. The root of the problem isn't individuals, but architecture.</p><p>The book is written for two tables facing the same crisis from opposite sides: agrarian policymakers, and corporate executives who have grown skeptical of CSR. It isn't a study to be archived, but a framework and diagnostic tools to be used.</p><p>The question is simple: is the old way still worth keeping?</p></div>
+    <div class="cols" data-reveal><div class="box rd"><h3>Who it's for</h3><ul><li>Regional leaders, agency heads, and agrarian policymakers</li><li>CEOs, Heads of ESG, Sustainability Directors, and fund managers</li><li>Land banks, financial institutions, and policy academics</li></ul></div><div class="box ct"><h3>Inside the book</h3><ul><li><b>Book I · Why Our Land Lies Idle</b><span>Diagnosis.</span></li><li><b>Book II · The Architecture of Change</b><span>Framework.</span></li><li><b>Book III · Execution and Legacy</b><span>Implementation.</span></li><li><b>A Letter to Those Who Follow</b><span>Closing.</span></li></ul></div></div>
+    <div class="acts" data-reveal><a class="btn btn-p" href="kontak.html#buku-manifesto-ekuitas-lahan">Discuss These Ideas With Us <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><small>Explore what they mean for your organization with the Sekota team.</small></div>
+  </div>
+</div></section>
+<section class="band dark series" id="sustainability-series"><div class="glow a"></div><div class="glow b"></div><div class="wrap">
+  <div class="sh" data-reveal><span class="ov">Sekota Sustainability Series</span><h2>A trilogy on CSR, ESG, and sustainability leadership</h2><p>Many companies are already compliant: budgets spent, reports published, awards on the wall. Yet one question still silences the meeting room: <em>what has actually changed?</em> This trilogy invites managers and company leaders to close that gap in three stages: from compliance to impact, from reporting to performance, and from company programs to systemic transformation. Each book can be read on its own.</p></div>
+  <blockquote data-reveal>Closing the gap between what looks good and what actually happens.</blockquote>
+  <div class="sflow"><a href="#impact-driven-csr" data-reveal style="--i:0"><span class="n">Book 1</span><b>Impact-Driven CSR</b><span>compliance → impact · Program scale · program managers</span></a><a href="#accountable-esg" data-reveal style="--i:1"><span class="n">Book 2</span><b>Accountable ESG</b><span>reporting → performance · Organization scale · strategy integrators</span></a><a href="#sustainability-leadership" data-reveal style="--i:2"><span class="n">Book 3</span><b>Sustainability Leadership</b><span>company → system · System scale · transformation leaders</span></a></div>
+</div></section>
+<section class="band bk subtle" id="impact-driven-csr"><div class="wrap">
+  <div class="cvr" data-reveal><div class="cv"><img src="../assets/cover4.webp" alt="Cover of Impact-Driven CSR" loading="lazy"></div><p class="by">Putu Aan J. · PT Sekota Sinergi Indonesia</p></div>
+  <div class="txt">
+    <div class="meta" data-reveal><span class="ser">Sekota Sustainability Series · Book 1 of the trilogy</span></div>
+    <h2 data-reveal>Impact-Driven CSR</h2>
+    <p class="sub" data-reveal>From Compliance to Real Impact for Communities</p>
+    <blockquote data-reveal>Compliance is the starting point, not the finish line.</blockquote>
+    <div class="blurb" data-reveal><p>In Indonesia, a government permit means a company <em>may</em> operate. It's the community's consent that makes operating <em>safe</em>.</p><p>Many CSR programs look tidy in reports but aren't alive on the ground. Reporting stops at the number of beneficiaries and funds disbursed, while the board, investors, and communities are asking about real change.</p><p><em>Impact-Driven CSR</em> equips practitioners with the foundations and tools to close that gap: reading the company's CSR position honestly, protecting the social license, measuring impact from output to outcome, mapping stakeholders, and choosing the right CSR model, from traditional to strategic.</p></div>
+    <div class="cols" data-reveal><div class="box rd"><h3>Who it's for</h3><ul><li>CSR, community development, and TJSL managers and staff</li></ul></div><div class="box ct"><h3>Inside the book</h3><ul><li><b>Foundations</b><span>The evolution of CSR, Indonesian regulation, Carroll, and ISO 26000.</span></li><li><b>Indonesian context</b><span>Social License to Operate, Triple Bottom Line, and Logframe.</span></li><li><b>Implementation</b><span>Stakeholders, partner and MSME ecosystems, from traditional to strategic models.</span></li></ul></div></div>
+    <div class="acts" data-reveal><a class="btn btn-p" href="kontak.html#buku-impact-driven-csr">Discuss These Ideas With Us <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><small>Explore what they mean for your organization with the Sekota team.</small></div>
+  </div>
+</div></section>
+<section class="band bk" id="accountable-esg"><div class="wrap">
+  <div class="cvr" data-reveal><div class="cv"><img src="../assets/cover5.webp" alt="Cover of Accountable ESG" loading="lazy"></div><p class="by">Putu Aan J. · PT Sekota Sinergi Indonesia</p></div>
+  <div class="txt">
+    <div class="meta" data-reveal><span class="ser">Sekota Sustainability Series · Book 2 of the trilogy</span></div>
+    <h2 data-reveal>Accountable ESG</h2>
+    <p class="sub" data-reveal>From Sustainability Reports to Tested Performance</p>
+    <blockquote data-reveal>Disclosure is not performance.</blockquote>
+    <div class="blurb" data-reveal><p>Your company's ESG is already being assessed, whether you asked or not. By investors, rating agencies, prospective partners, and increasingly by the public.</p><p>The most common mistake is equating the quality of disclosure with the quality of performance. They are different. When the gap widens, even the neatest report can turn into an accusation of greenwashing.</p><p><em>Accountable ESG</em> covers how to close that gap: identifying the truly material issues, embedding ESG into governance and incentives, building verification-ready data, and choosing the right reporting standards. All of it is read through Indonesian company cases, including ones that show an award is not the same as performance.</p></div>
+    <div class="cols" data-reveal><div class="box rd"><h3>Who it's for</h3><ul><li>ESG and sustainability teams</li><li>Investor relations, risk, and corporate strategy</li></ul></div><div class="box ct"><h3>Inside the book</h3><ul><li><b>Foundations</b><span>From CSR to ESG, and Creating Shared Value.</span></li><li><b>Framework</b><span>Materiality, the SDGs, and embedding ESG into strategy.</span></li><li><b>Performance</b><span>KPIs, GRI/ISSB, assurance, stakeholder communication, and continuous improvement.</span></li></ul></div></div>
+    <div class="acts" data-reveal><a class="btn btn-p" href="kontak.html#buku-accountable-esg">Discuss These Ideas With Us <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><small>Explore what they mean for your organization with the Sekota team.</small></div>
+  </div>
+</div></section>
+<section class="band bk subtle" id="sustainability-leadership"><div class="wrap">
+  <div class="cvr" data-reveal><div class="cv"><img src="../assets/cover6.webp" alt="Cover of Sustainability Leadership" loading="lazy"></div><p class="by">Putu Aan J. · PT Sekota Sinergi Indonesia</p></div>
+  <div class="txt">
+    <div class="meta" data-reveal><span class="ser">Sekota Sustainability Series · Book 3 of the trilogy</span></div>
+    <h2 data-reveal>Sustainability Leadership</h2>
+    <p class="sub" data-reveal>From Company Programs to Systemic Transformation</p>
+    <blockquote data-reveal>No company can be sustainable on its own.</blockquote>
+    <div class="blurb" data-reveal><p>Sustainability no longer sits at the edge of the organization. It has entered the boardroom, investment decisions, product design, and supply chains, and is increasingly seen as part of fiduciary duty.</p><p>Challenges like these need a new kind of leader, not a program manager. <em>Sustainability Leadership</em> covers how to build alignment in the C-suite, read problems as systems, collaborate with competitors on issues no one can solve alone, and engage in policy ethically. It also covers how to make sure the energy transition doesn't leave workers and communities behind.</p><p>The question is no longer “are we green yet?” but “what legacy will our business leave?”</p></div>
+    <div class="cols" data-reveal><div class="box rd"><h3>Who it's for</h3><ul><li>CEOs, directors, and commissioners</li><li>Chief Sustainability Officers</li></ul></div><div class="box ct"><h3>Inside the book</h3><ul><li><b>Foundations</b><span>Leadership and the board, CSR 2.0, and systems thinking.</span></li><li><b>Boundaries</b><span>Planetary boundaries and the Doughnut, the circular economy, and industrial transformation.</span></li><li><b>Transformation</b><span>Integrated reporting and policy advocacy.</span></li><li><b>Future</b><span>Just transition and regenerative business.</span></li></ul></div></div>
+    <div class="acts" data-reveal><a class="btn btn-p" href="kontak.html#buku-sustainability-leadership">Discuss These Ideas With Us <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><small>Explore what they mean for your organization with the Sekota team.</small></div>
+  </div>
+</div></section>
+<section class="band" id="kontak-buku"><div class="wrap">
+  <div class="ctab" data-reveal="scale"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+    <div style="position:relative"><h2>Want to discuss these ideas for your organization?</h2><p>Leave a short message and our team will get in touch.</p></div>
+    <a class="btn btn-s" href="kontak.html">Contact Us <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  </div></div></section>
+</main>
+<footer id="kontak">
+  <div class="wrap">
+    <div class="fr">
+      <div><img src="../assets/sekota-dark.webp" alt="Sekota Sinergi Indonesia" width="114" height="36"><p>PT Sekota Sinergi Indonesia, part of eBdesk Group. An intelligence partner for decisions that make an impact.</p></div>
+      <div><h5>Navigation</h5><ul><li><a href="index.html#tentang">About</a></li><li><a href="index.html#layanan">Services</a></li><li><a href="index.html#cara-kerja">How We Work</a></li><li><a href="index.html#platform">Platform</a></li><li><a href="index.html#wawasan">Insights</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+      <div><h5>Platform</h5><ul><li><a href="clarivio.html">Clarivio</a></li><li><a href="ascendio.html">Ascendio</a></li><li><a href="sociara.html">Sociara</a></li><li><a href="evidara.html">Evidara</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="kontak.html">Contact Us</a></li><li><a href="mailto:info@sekota.id">info@sekota.id</a></li></ul></div>
+    </div>
+    <div class="fb"><span>© 2026 PT Sekota Sinergi Indonesia · Technology by eBdesk</span><span class="legal-l"><a href="privasi.html">Privacy</a> · <a href="syarat-ketentuan.html">Terms &amp; Conditions</a></span></div>
+  </div>
+</footer><script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hero=document.getElementById('hero');requestAnimationFrame(()=>setTimeout(()=>hero.classList.add('go'),60));
+if(!('IntersectionObserver' in window)){document.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('in'))}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 12% 0px'});
+document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t){t.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('in'));const fix=()=>t.scrollIntoView({behavior:'instant',block:'start'});(document.fonts?document.fonts.ready:Promise.resolve()).then(fix);addEventListener('load',fix,{once:true})}}
+const nav=document.getElementById('nav');let tk=false;
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;nav.classList.toggle('solid',scrollY>12)})}},{passive:true});
+const burger=document.getElementById('burger');
+burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
+document.documentElement.dataset.ready='1';
+}
+</script>
+<script>document.querySelectorAll('.lang a').forEach(function(a){a.addEventListener('click',function(){if(location.hash)a.href=a.href.split('#')[0]+location.hash})})</script>
+</body>
+</html>
